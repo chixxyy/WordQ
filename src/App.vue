@@ -8,7 +8,7 @@ import { useSpeech } from './composables/useSpeech'
 import { useTheme } from './composables/useTheme'
 
 const quiz = useQuiz()
-const { level, streak, status, question, selected, showZh, zhLoading, banner, errorMsg } = quiz
+const { level, streak, status, question, selected, showZh, zhLoading, banner, errorMsg, wrongCount } = quiz
 const { speak, speaking } = useSpeech()
 const theme = useTheme()
 
@@ -43,6 +43,12 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
           :key="level"
         >
           Level: {{ level }}
+        </span>
+        <span
+          v-if="wrongCount > 0"
+          class="rounded-lg bg-amber-100 px-2.5 py-1 text-xs font-bold text-amber-700 dark:bg-amber-500/15 dark:text-amber-300"
+        >
+          錯題 {{ wrongCount }}
         </span>
       </div>
       <div class="flex items-center gap-2">
@@ -120,6 +126,12 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
             </button>
           </div>
           <div class="mt-2 flex items-center justify-center gap-2 text-sm text-slate-500 dark:text-slate-400">
+            <span
+              v-if="question.isReview"
+              class="rounded bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-700 dark:bg-amber-500/20 dark:text-amber-300"
+            >
+              錯題複習
+            </span>
             <span class="rounded bg-slate-100 px-2 py-0.5 text-xs font-semibold italic dark:bg-slate-800">
               {{ question.target.pos }}
             </span>

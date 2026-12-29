@@ -16,6 +16,7 @@ export interface Question {
   target: WordEntry
   /** 已打亂，包含 target */
   choices: WordEntry[]
+  isReview?: boolean
 }
 
 export type Status = 'loading' | 'answering' | 'answered' | 'error'

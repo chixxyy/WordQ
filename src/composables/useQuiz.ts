@@ -1,24 +1,154 @@
-import { computed, ref, shallowRef } from 'vue'
-import { attachZh, buildQuestion } from '../api'
+import { computed, ref, shallowRef, watch } from 'vue'
+import { attachZh, buildQuestion, buildReviewQuestion } from '../api'
 import { LEVELS, type Level, type Question, type Status } from '../types'
 
 export const STREAK_TO_LEVEL_UP = 5
 export const WRONG_TO_LEVEL_DOWN = 2
 const BANNER_MS = 2600
+const PROGRESS_KEY = 'quizProgress'
+const WRONG_KEY = 'wrongBank'
+const WRONG_MAX = 300
+const REVIEW_EVERY = 4
+const REVIEW_RETRY_MS = 2 * 60 * 1000 // 答錯後至少 2 分鐘才重出
+const REVIEW_NEXT_MS = 10 * 60 * 1000 // 複習答對第 1 次，10 分鐘後再確認一次
+const HITS_TO_CLEAR = 2
+
+interface WrongItem {
+  word: string
+  level: Level
+  hits: number
+  misses: number
+  nextAt: number
+}
+
+function loadWrongBank(): WrongItem[] {
+  try {
+    const raw = localStorage.getItem(WRONG_KEY)
+    if (!raw) return []
+    const arr = JSON.parse(raw) as unknown
+    if (!Array.isArray(arr)) return []
+    return arr.filter(
+      (i): i is WrongItem =>
+        !!i &&
+        typeof i.word === 'string' &&
+        LEVELS.includes(i.level) &&
+        typeof i.hits === 'number' &&
+        typeof i.nextAt === 'number',
+    )
+  } catch {
+    return []
+  }
+}
+
+interface SavedProgress {
+  level: Level
+  streak: number
+  wrongStreak: number
+}
+
+function loadProgress(): SavedProgress {
+  const fallback: SavedProgress = { level: 'A1', streak: 0, wrongStreak: 0 }
+  try {
+    const raw = localStorage.getItem(PROGRESS_KEY)
+    if (!raw) return fallback
+    const p = JSON.parse(raw) as Partial<SavedProgress>
+    const validLevel = LEVELS.includes(p.level as Level) ? (p.level as Level) : 'A1'
+    const clamp = (n: unknown, max: number) =>
+      typeof n === 'number' && Number.isFinite(n) ? Math.max(0, Math.min(max, Math.floor(n))) : 0
+    return {
+      level: validLevel,
+      streak: clamp(p.streak, STREAK_TO_LEVEL_UP - 1),
+      wrongStreak: clamp(p.wrongStreak, WRONG_TO_LEVEL_DOWN - 1),
+    }
+  } catch {
+    return fallback
+  }
+}
 
 export function useQuiz() {
-  const level = ref<Level>('A1')
-  const streak = ref(0)
+  const saved = loadProgress()
+  const level = ref<Level>(saved.level)
+  const streak = ref(saved.streak)
   const status = ref<Status>('loading')
   const question = shallowRef<Question | null>(null)
   const selected = ref<string | null>(null)
   const showZh = ref(localStorage.getItem('showZh') !== '0')
   const zhLoading = ref(false)
-  const wrongStreak = ref(0)
+  const wrongStreak = ref(saved.wrongStreak)
   const banner = ref<{ from: Level; to: Level | null; down?: boolean } | null>(null)
   const errorMsg = ref('')
 
-  const used = new Set<string>()
+  const wrongBank = ref<WrongItem[]>(loadWrongBank())
+  const wrongCount = computed(() => wrongBank.value.length)
+  let answeredCount = 0
+
+  const saveWrongBank = () => {
+    try {
+      localStorage.setItem(WRONG_KEY, JSON.stringify(wrongBank.value.slice(-WRONG_MAX)))
+    } catch {
+      /* ignore */
+    }
+  }
+
+  function recordWrong(word: string, lv: Level) {
+    const now = Date.now()
+    const idx = wrongBank.value.findIndex((i) => i.word === word)
+    if (idx >= 0) {
+      const item = wrongBank.value[idx]
+      wrongBank.value[idx] = { ...item, level: lv, hits: 0, misses: (item.misses ?? 0) + 1, nextAt: now + REVIEW_RETRY_MS }
+    } else {
+      wrongBank.value.push({ word, level: lv, hits: 0, misses: 1, nextAt: now + REVIEW_RETRY_MS })
+      if (wrongBank.value.length > WRONG_MAX) wrongBank.value.shift()
+    }
+    saveWrongBank()
+  }
+
+  function recordCorrectReview(word: string) {
+    const idx = wrongBank.value.findIndex((i) => i.word === word)
+    if (idx < 0) return
+    const item = wrongBank.value[idx]
+    const hits = item.hits + 1
+    if (hits >= HITS_TO_CLEAR) {
+      wrongBank.value.splice(idx, 1)
+    } else {
+      wrongBank.value[idx] = { ...item, hits, nextAt: Date.now() + REVIEW_NEXT_MS }
+    }
+    saveWrongBank()
+  }
+
+  function tryTakeReview(): Question | null {
+    if (answeredCount === 0 || answeredCount % REVIEW_EVERY !== 0) return null
+    const now = Date.now()
+    const due = wrongBank.value
+      .filter((i) => i.nextAt <= now && i.word !== question.value?.target.word)
+      .sort((a, b) => a.nextAt - b.nextAt)
+    for (const item of due) {
+      const q = buildReviewQuestion(item.word, item.level, showZh.value)
+      if (q) return q
+    }
+    return null
+  }
+
+  watch([level, streak, wrongStreak], ([lv, st, ws]) => {
+    try {
+      localStorage.setItem(PROGRESS_KEY, JSON.stringify({ level: lv, streak: st, wrongStreak: ws }))
+    } catch {
+      /* ignore */
+    }
+  })
+
+  const USED_KEY = 'usedTargets'
+  const USED_MAX = 800
+  const used = new Set<string>(JSON.parse(localStorage.getItem(USED_KEY) ?? '[]'))
+  const saveUsed = (w: string) => {
+    used.delete(w)
+    used.add(w)
+    try {
+      localStorage.setItem(USED_KEY, JSON.stringify([...used].slice(-USED_MAX)))
+    } catch {
+      /* ignore */
+    }
+  }
   const buffer = new Map<Level, Promise<Question>>()
   let bannerTimer: ReturnType<typeof setTimeout> | undefined
 
@@ -30,7 +160,8 @@ export function useQuiz() {
 
   function start(l: Level): Promise<Question> {
     const p = buildQuestion(l, used, showZh.value).then((q) => {
-      q.choices.forEach((c) => used.add(c.word))
+      // 只把題目本體記為已考過，干擾字仍可留作後續新題或干擾項
+      saveUsed(q.target.word)
       return q
     })
     buffer.set(l, p)
@@ -65,7 +196,8 @@ export function useQuiz() {
     status.value = 'loading'
     errorMsg.value = ''
     try {
-      const q = await take(level.value)
+      const reviewQ = tryTakeReview()
+      const q = reviewQ ?? (await take(level.value))
       // 鎖定語言狀態：中文模式下若拿到缺翻譯的舊預載題，補抓一次
       if (showZh.value && q.choices.some((c) => !c.zh)) await attachZh(q)
       question.value = q
@@ -83,11 +215,14 @@ export function useQuiz() {
     if (!q || status.value !== 'answering') return
     selected.value = word
     status.value = 'answered'
+    answeredCount++
 
     if (word !== q.target.word) {
+      recordWrong(q.target.word, q.level)
       streak.value = 0
       if (++wrongStreak.value >= WRONG_TO_LEVEL_DOWN) levelDown()
     } else {
+      recordCorrectReview(q.target.word)
       wrongStreak.value = 0
       if (++streak.value >= STREAK_TO_LEVEL_UP) levelUp()
     }
@@ -135,7 +270,7 @@ export function useQuiz() {
   }
 
   return {
-    level, streak, status, question, selected, showZh, zhLoading, banner, errorMsg, isCorrect,
+    level, streak, status, question, selected, showZh, zhLoading, banner, errorMsg, isCorrect, wrongCount,
     load, answer, next, toggleZh,
   }
 }

@@ -101,12 +101,12 @@ function createStore<T>(key: string, max: number) {
   }
 }
 
-const dictStore = createStore<WordEntry>('dictCache', 1200)
-const zhStore = createStore<string | null>('zhCache', 2000)
+const dictStore = createStore<WordEntry>('dictCache', 2500)
+const zhStore = createStore<string | null>('zhCache', 3000)
 const levelWords = new Map<Level, Set<string>>()
 
 // 啟動時從 dictCache 重建簡易等級索引（若有記 level）
-const wordLevelStore = createStore<Level>('wordLevel', 1500)
+const wordLevelStore = createStore<Level>('wordLevel', 3000)
 for (const w of wordLevelStore.keys()) {
   const lv = wordLevelStore.get(w)
   if (!lv) continue
@@ -344,29 +344,34 @@ function makeQuestion(level: Level, entries: WordEntry[]): Question {
   return { level, target, choices: shuffle([target, ...distractors]) }
 }
 
-/** 優先直接從本地快取組題（0 API 請求） */
+/** 優先直接從本地快取組題（0 API 請求）：target 必須未考過，干擾項可沿用快取字 */
 function buildFromCache(level: Level, used: Set<string>, requireZh: boolean): Question | null {
   const words = [...(levelWords.get(level) ?? [])]
-  const pick = (allowUsed: boolean) => {
-    const valid: WordEntry[] = []
-    for (const w of shuffle(words)) {
-      if (!allowUsed && used.has(w)) continue
-      const entry = dictStore.get(w)
-      if (!entry || entry.definition.length >= 160) continue
-      const zh = zhStore.get(w) ?? undefined
-      if (requireZh && !zh) continue
-      valid.push({ ...entry, zh })
-      if (valid.length >= 12) break
-    }
-    return valid
+  const targets: WordEntry[] = []
+  const pool: WordEntry[] = []
+  const seenZh = new Set<string>()
+
+  for (const w of shuffle(words)) {
+    const entry = dictStore.get(w)
+    if (!entry || entry.definition.length >= 160) continue
+    const zh = zhStore.get(w) ?? undefined
+    if (requireZh && (!zh || seenZh.has(zh))) continue
+    if (requireZh && zh) seenZh.add(zh)
+    const item = { ...entry, zh }
+    pool.push(item)
+    if (!used.has(w)) targets.push(item)
+    if (targets.length >= 1 && pool.length >= 12) break
   }
 
-  const fresh = pick(false)
-  if (fresh.length >= 4) {
-    const q = makeQuestion(level, fresh)
-    if (!requireZh || new Set(q.choices.map((c) => c.zh)).size === 4) return q
-  }
-  return null
+  if (targets.length < 1 || pool.length < 4) return null
+  const target = targets[Math.floor(Math.random() * targets.length)]
+  const rest = pool.filter((e) => e.word !== target.word)
+  const distractors = [
+    ...shuffle(rest.filter((e) => e.pos === target.pos)),
+    ...shuffle(rest.filter((e) => e.pos !== target.pos)),
+  ].slice(0, 3)
+  if (distractors.length < 3) return null
+  return { level, target, choices: shuffle([target, ...distractors]) }
 }
 
 /** 離線或 API 額度全爆時的保底：回收本地快取裡已出過的字 */
@@ -401,11 +406,8 @@ async function tryBuild(level: Level, used: Set<string>, requireZh: boolean): Pr
   const pool = await getPool(level, used)
   if (pool.length < 4) return null
 
-  // 優先挑「本地已有字典資料」的字，減少 Dictionary API 請求
-  const shuffled = [
-    ...shuffle(pool.filter((c) => dictStore.has(c.word))),
-    ...shuffle(pool.filter((c) => !dictStore.has(c.word))),
-  ]
+  // 均勻打亂未考過的候選字，避免永遠優先重抽已快取的那批字
+  const shuffled = shuffle(pool)
   const entries: WordEntry[] = []
   for (let i = 0; i < shuffled.length && entries.length < 5 && i < 12; i += 4) {
     const got = await Promise.all(shuffled.slice(i, i + 4).map((c) => lookup(c.word).catch(() => null)))
@@ -461,6 +463,44 @@ export async function buildQuestion(
     if (fbEn) return fbEn
   }
   throw new Error('無法取得題目，請檢查網路後重試')
+}
+
+/** 錯題複習組題：0 API 請求，目標字與 3 個干擾項都取自本地快取 */
+export function buildReviewQuestion(
+  word: string,
+  level: Level,
+  requireZh: boolean,
+): Question | null {
+  const raw = dictStore.get(word)
+  if (!raw || raw.definition.length >= 160) return null
+  const targetZh = zhStore.get(word) ?? undefined
+  if (requireZh && !targetZh) return null
+  const target: WordEntry = { ...raw, zh: targetZh }
+
+  const levelList = [...(levelWords.get(level) ?? [])]
+  const seenZh = new Set<string>(targetZh ? [targetZh] : [])
+  const pool: WordEntry[] = []
+
+  for (const source of [levelList, dictStore.keys()]) {
+    for (const w of shuffle(source)) {
+      if (w === word || pool.some((e) => e.word === w)) continue
+      const entry = dictStore.get(w)
+      if (!entry || entry.definition.length >= 160) continue
+      const zh = zhStore.get(w) ?? undefined
+      if (requireZh && (!zh || seenZh.has(zh))) continue
+      if (requireZh && zh) seenZh.add(zh)
+      pool.push({ ...entry, zh })
+      if (pool.length >= 12) break
+    }
+    if (pool.length >= 3) break
+  }
+
+  if (pool.length < 3) return null
+  const distractors = [
+    ...shuffle(pool.filter((e) => e.pos === target.pos)),
+    ...shuffle(pool.filter((e) => e.pos !== target.pos)),
+  ].slice(0, 3)
+  return { level, target, choices: shuffle([target, ...distractors]), isReview: true }
 }
 
 /** 英英解釋中遮蔽單字本身，避免洩題 */
