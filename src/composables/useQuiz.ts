@@ -297,18 +297,26 @@ export function useQuiz() {
 
   async function setMode(nextMode: QuizMode) {
     if (mode.value === nextMode) return
+    const prevMode = mode.value
     mode.value = nextMode
     localStorage.setItem('quizMode', nextMode)
     localStorage.setItem('showZh', nextMode === 'zh' ? '1' : '0')
     buffer.clear() // 切換模式後清掉預載佇列，避免舊模式的題目混進來
+
+    if (
+      nextMode === 'cloze' ||
+      (nextMode === 'en' && (!question.value || question.value.choices.some((c) => !c.definition))) ||
+      (prevMode === 'cloze' && nextMode === 'zh')
+    ) {
+      void load()
+      return
+    }
+
     if (nextMode === 'zh' && question.value && question.value.choices.some((c) => !c.zh)) {
       zhLoading.value = true
       await attachZh(question.value)
       question.value = { ...question.value }
       zhLoading.value = false
-    } else if (nextMode === 'cloze') {
-      void load()
-      return
     }
     prefetch()
   }
