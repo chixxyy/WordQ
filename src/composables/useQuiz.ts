@@ -321,8 +321,35 @@ export function useQuiz() {
     prefetch()
   }
 
+  function setLevel(target: Level) {
+    if (level.value === target) return
+    level.value = target
+    streak.value = 0
+    wrongStreak.value = 0
+    buffer.clear()
+    void load()
+  }
+
+  function resetProgress() {
+    level.value = 'A1'
+    streak.value = 0
+    wrongStreak.value = 0
+    answeredCount.value = 0
+    used.clear()
+    wrongBank.value = []
+    buffer.clear()
+    try {
+      localStorage.removeItem(USED_KEY)
+      localStorage.removeItem(WRONG_KEY)
+      localStorage.removeItem(PROGRESS_KEY)
+    } catch {
+      /* ignore */
+    }
+    void load()
+  }
+
   return {
     level, streak, status, question, selected, mode, showZh, zhLoading, banner, errorMsg, isCorrect, wrongCount,
-    load, answer, next, setMode, reviewNow,
+    load, answer, next, setMode, setLevel, resetProgress, reviewNow,
   }
 }

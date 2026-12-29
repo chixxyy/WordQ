@@ -1,17 +1,46 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted } from 'vue'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { blankExample, maskWord } from './api'
 import LevelUpBanner from './components/LevelUpBanner.vue'
 import OptionButton from './components/OptionButton.vue'
 import { STREAK_TO_LEVEL_UP, useQuiz } from './composables/useQuiz'
 import { useSpeech } from './composables/useSpeech'
 import { useTheme } from './composables/useTheme'
-import type { QuizMode } from './types'
+import { LEVELS, type Level, type QuizMode } from './types'
 
 const quiz = useQuiz()
 const { level, streak, status, question, selected, mode, showZh, zhLoading, banner, errorMsg, wrongCount } = quiz
 const { speak, speaking } = useSpeech()
 const theme = useTheme()
+
+const levelMenuOpen = ref(false)
+const confirmReset = ref(false)
+const levelMenuRef = ref<HTMLElement | null>(null)
+
+function closeLevelMenu() {
+  levelMenuOpen.value = false
+  confirmReset.value = false
+}
+
+function pickLevel(lv: Level) {
+  closeLevelMenu()
+  quiz.setLevel(lv)
+}
+
+function onResetClick() {
+  if (!confirmReset.value) {
+    confirmReset.value = true
+    return
+  }
+  closeLevelMenu()
+  quiz.resetProgress()
+}
+
+function onDocClick(e: MouseEvent) {
+  if (levelMenuOpen.value && levelMenuRef.value && !levelMenuRef.value.contains(e.target as Node)) {
+    closeLevelMenu()
+  }
+}
 
 const MODES: { id: QuizMode; label: string }[] = [
   { id: 'zh', label: '中文' },
@@ -26,7 +55,9 @@ const optionText = (c: NonNullable<typeof question.value>['choices'][number]) =>
 }
 
 function onKey(e: KeyboardEvent) {
-  if (e.key === 'Enter' && status.value === 'answered') {
+  if (e.key === 'Escape' && levelMenuOpen.value) {
+    closeLevelMenu()
+  } else if (e.key === 'Enter' && status.value === 'answered') {
     e.preventDefault()
     quiz.next()
   } else if (status.value === 'answering' && /^[1-4]$/.test(e.key) && question.value) {
@@ -36,9 +67,13 @@ function onKey(e: KeyboardEvent) {
 
 onMounted(() => {
   window.addEventListener('keydown', onKey)
+  window.addEventListener('click', onDocClick)
   void quiz.load()
 })
-onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', onKey)
+  window.removeEventListener('click', onDocClick)
+})
 </script>
 
 <template>
@@ -47,13 +82,52 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   <main class="mx-auto flex min-h-[100dvh] max-w-xl flex-col gap-3 px-3 pb-[max(1rem,env(safe-area-inset-bottom))] pt-[max(0.75rem,env(safe-area-inset-top))] sm:gap-4 sm:px-4 sm:py-10">
     <!-- Header -->
     <header class="flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <span
-          class="rounded-lg bg-indigo-600 px-3 py-1 text-sm font-extrabold tracking-wide text-white shadow"
-          :key="level"
-        >
-          Level: {{ level }}
-        </span>
+      <div class="flex items-center gap-2">
+        <div ref="levelMenuRef" class="relative">
+          <button
+            type="button"
+            class="flex items-center gap-1 rounded-lg bg-indigo-600 px-3 py-1 text-sm font-extrabold tracking-wide text-white shadow transition hover:bg-indigo-500 active:scale-95"
+            aria-label="選擇難度或重置進度"
+            @click="levelMenuOpen = !levelMenuOpen; confirmReset = false"
+          >
+            <span>Level: {{ level }}</span>
+            <span class="text-[10px] opacity-80">▾</span>
+          </button>
+          <div
+            v-if="levelMenuOpen"
+            class="absolute left-0 top-full z-40 mt-2 w-48 rounded-xl border border-slate-200 bg-white p-2 shadow-xl dark:border-slate-700 dark:bg-slate-900"
+          >
+            <div class="grid grid-cols-3 gap-1">
+              <button
+                v-for="lv in LEVELS"
+                :key="lv"
+                type="button"
+                class="rounded-lg py-1.5 text-xs font-bold transition"
+                :class="
+                  lv === level
+                    ? 'bg-indigo-600 text-white'
+                    : 'bg-slate-100 text-slate-700 hover:bg-indigo-100 hover:text-indigo-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-indigo-500/20'
+                "
+                @click="pickLevel(lv)"
+              >
+                {{ lv }}
+              </button>
+            </div>
+            <div class="my-2 border-t border-slate-200 dark:border-slate-800" />
+            <button
+              type="button"
+              class="w-full rounded-lg px-2 py-1.5 text-xs font-semibold transition"
+              :class="
+                confirmReset
+                  ? 'bg-rose-600 text-white hover:bg-rose-500'
+                  : 'text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-500/10'
+              "
+              @click="onResetClick"
+            >
+              {{ confirmReset ? '確定重置進度與錯題？' : '重置進度' }}
+            </button>
+          </div>
+        </div>
         <button
           v-if="wrongCount > 0"
           type="button"
