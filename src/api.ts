@@ -590,6 +590,53 @@ export function buildReviewQuestion(
   return { level, target, choices: shuffle([target, ...distractors]), isReview: true }
 }
 
+/** 克漏字組題：優先從本地 TOEIC 字庫出題（保證有例句、同詞性干擾項），再退本地快取 */
+export async function buildClozeQuestion(level: Level, used: Set<string>): Promise<Question> {
+  await loadLocalBank()
+  const localList = localByLevel.get(level) ?? []
+  const pickCloze = (items: WordEntry[], allowUsed: boolean): Question | null => {
+    const valid = items.filter((e) => e.example && blankExample(e.example, e.word) !== e.example)
+    const fresh = allowUsed ? valid : valid.filter((e) => !used.has(e.word))
+    if (fresh.length < 1) return null
+    const target = fresh[Math.floor(Math.random() * fresh.length)]
+    const rest = items.filter((e) => e.word !== target.word)
+    if (rest.length < 3) return null
+    const distractors = [
+      ...shuffle(rest.filter((e) => e.pos === target.pos)),
+      ...shuffle(rest.filter((e) => e.pos !== target.pos)),
+    ].slice(0, 3)
+    const hTarget = hydrateLocal(target)
+    return {
+      level,
+      target: hTarget,
+      choices: shuffle([hTarget, ...distractors.map(hydrateLocal)]),
+    }
+  }
+
+  // 1. 本地 TOEIC 單字庫（未考過）
+  const q1 = pickCloze(localList, false)
+  if (q1) return q1
+
+  // 2. dictCache 中有例句的同等級字（未考過）
+  const cachedLevel = [...(levelWords.get(level) ?? [])]
+    .map((w) => dictStore.get(w))
+    .filter((e): e is WordEntry => !!e && !!e.example)
+    .map((e) => ({ ...e, zh: getKnownZh(e.word) }))
+  const q2 = pickCloze(cachedLevel, false)
+  if (q2) return q2
+
+  // 3. 本地 TOEIC 單字庫循環（確保 0 延遲、一定有高質感克漏字例句）
+  const q3 = pickCloze(localList, true)
+  if (q3) return q3
+
+  // 4. 最後保底：用一般出題
+  return await buildQuestion(level, used, true)
+}
+
+/** 克漏字挖空：將例句中的目標字替換成 ______ */
+export const blankExample = (example: string, word: string) =>
+  example.replace(new RegExp(`\\b${word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'gi'), '________')
+
 /** 英英解釋中遮蔽單字本身，避免洩題 */
 export const maskWord = (def: string, word: string) =>
   def.replace(new RegExp(`\\b${word.slice(0, Math.max(3, word.length - 2))}\\w*`, 'gi'), '____')

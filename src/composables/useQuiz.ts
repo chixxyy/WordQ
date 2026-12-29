@@ -1,6 +1,6 @@
 import { computed, ref, shallowRef, watch } from 'vue'
-import { attachZh, buildQuestion, buildReviewQuestion } from '../api'
-import { LEVELS, type Level, type Question, type Status } from '../types'
+import { attachZh, buildClozeQuestion, buildQuestion, buildReviewQuestion } from '../api'
+import { LEVELS, type Level, type Question, type QuizMode, type Status } from '../types'
 
 export const STREAK_TO_LEVEL_UP = 5
 export const WRONG_TO_LEVEL_DOWN = 2
@@ -74,7 +74,15 @@ export function useQuiz() {
   const status = ref<Status>('loading')
   const question = shallowRef<Question | null>(null)
   const selected = ref<string | null>(null)
-  const showZh = ref(localStorage.getItem('showZh') !== '0')
+  const savedMode = localStorage.getItem('quizMode')
+  const initialMode: QuizMode =
+    savedMode === 'zh' || savedMode === 'en' || savedMode === 'cloze'
+      ? savedMode
+      : localStorage.getItem('showZh') === '0'
+        ? 'en'
+        : 'zh'
+  const mode = ref<QuizMode>(initialMode)
+  const showZh = computed(() => mode.value === 'zh')
   const zhLoading = ref(false)
   const wrongStreak = ref(saved.wrongStreak)
   const banner = ref<{ from: Level; to: Level | null; down?: boolean } | null>(null)
@@ -126,7 +134,9 @@ export function useQuiz() {
       .sort((a, b) => a.nextAt - b.nextAt)
     for (const item of due) {
       const q = buildReviewQuestion(item.word, item.level, showZh.value)
-      if (q) return q
+      if (!q) continue
+      if (mode.value === 'cloze' && !q.target.example) continue
+      return q
     }
     return null
   }
@@ -163,7 +173,7 @@ export function useQuiz() {
   })
 
   const USED_KEY = 'usedTargets'
-  const USED_MAX = 800
+  const USED_MAX = 1500
   const used = new Set<string>(JSON.parse(localStorage.getItem(USED_KEY) ?? '[]'))
   const saveUsed = (w: string) => {
     used.delete(w)
@@ -184,7 +194,11 @@ export function useQuiz() {
   /* ---------- Pre-fetching ---------- */
 
   function start(l: Level): Promise<Question> {
-    const p = buildQuestion(l, used, showZh.value).then((q) => {
+    const p = (
+      mode.value === 'cloze'
+        ? buildClozeQuestion(l, used)
+        : buildQuestion(l, used, mode.value === 'zh')
+    ).then((q) => {
       // 只把題目本體記為已考過，干擾字仍可留作後續新題或干擾項
       saveUsed(q.target.word)
       return q
@@ -281,21 +295,26 @@ export function useQuiz() {
     if (status.value === 'answered') void load()
   }
 
-  async function toggleZh() {
-    showZh.value = !showZh.value
-    localStorage.setItem('showZh', showZh.value ? '1' : '0')
+  async function setMode(nextMode: QuizMode) {
+    if (mode.value === nextMode) return
+    mode.value = nextMode
+    localStorage.setItem('quizMode', nextMode)
+    localStorage.setItem('showZh', nextMode === 'zh' ? '1' : '0')
     buffer.clear() // 切換模式後清掉預載佇列，避免舊模式的題目混進來
-    if (showZh.value && question.value) {
+    if (nextMode === 'zh' && question.value && question.value.choices.some((c) => !c.zh)) {
       zhLoading.value = true
       await attachZh(question.value)
-      question.value = { ...question.value } // shallowRef 觸發更新
+      question.value = { ...question.value }
       zhLoading.value = false
+    } else if (nextMode === 'cloze') {
+      void load()
+      return
     }
     prefetch()
   }
 
   return {
-    level, streak, status, question, selected, showZh, zhLoading, banner, errorMsg, isCorrect, wrongCount,
-    load, answer, next, toggleZh, reviewNow,
+    level, streak, status, question, selected, mode, showZh, zhLoading, banner, errorMsg, isCorrect, wrongCount,
+    load, answer, next, setMode, reviewNow,
   }
 }

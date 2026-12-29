@@ -5,6 +5,8 @@ const props = defineProps<{
   index: number
   text: string
   word: string
+  zh?: string
+  isCloze?: boolean
   answered: boolean
   isTarget: boolean
   isSelected: boolean
@@ -44,9 +46,18 @@ const styles = {
       {{ state === 'correct' ? '✓' : state === 'wrong' ? '✗' : index + 1 }}
     </span>
     <span class="min-w-0 flex-1">
-      <span>{{ text }}</span>
-      <span v-if="answered" class="mt-1 block text-xs font-semibold text-slate-500 dark:text-slate-400">
+      <span :class="{ 'font-semibold': isCloze }">{{ text }}</span>
+      <span
+        v-if="answered && !isCloze"
+        class="mt-1 block text-xs font-semibold text-slate-500 dark:text-slate-400"
+      >
         → {{ word }}
+      </span>
+      <span
+        v-else-if="answered && isCloze && zh"
+        class="mt-1 block text-xs font-semibold text-slate-500 dark:text-slate-400"
+      >
+        {{ zh }}
       </span>
     </span>
   </button>

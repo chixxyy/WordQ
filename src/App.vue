@@ -1,19 +1,29 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted } from 'vue'
-import { maskWord } from './api'
+import { blankExample, maskWord } from './api'
 import LevelUpBanner from './components/LevelUpBanner.vue'
 import OptionButton from './components/OptionButton.vue'
 import { STREAK_TO_LEVEL_UP, useQuiz } from './composables/useQuiz'
 import { useSpeech } from './composables/useSpeech'
 import { useTheme } from './composables/useTheme'
+import type { QuizMode } from './types'
 
 const quiz = useQuiz()
-const { level, streak, status, question, selected, showZh, zhLoading, banner, errorMsg, wrongCount } = quiz
+const { level, streak, status, question, selected, mode, showZh, zhLoading, banner, errorMsg, wrongCount } = quiz
 const { speak, speaking } = useSpeech()
 const theme = useTheme()
 
-const optionText = (c: NonNullable<typeof question.value>['choices'][number]) =>
-  showZh.value && c.zh ? c.zh : maskWord(c.definition, c.word)
+const MODES: { id: QuizMode; label: string }[] = [
+  { id: 'zh', label: '中文' },
+  { id: 'en', label: '英文' },
+  { id: 'cloze', label: '克漏字' },
+]
+
+const optionText = (c: NonNullable<typeof question.value>['choices'][number]) => {
+  if (mode.value === 'cloze') return c.word
+  if (showZh.value && c.zh) return c.zh
+  return maskWord(c.definition, c.word)
+}
 
 function onKey(e: KeyboardEvent) {
   if (e.key === 'Enter' && status.value === 'answered') {
@@ -54,18 +64,28 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
           錯題 {{ wrongCount }}
         </button>
       </div>
-      <div class="flex items-center gap-2">
-        <button
-          type="button"
-          class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-white dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
-          @click="quiz.toggleZh"
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <div
+          class="flex rounded-lg border border-slate-300 bg-slate-200/60 p-0.5 text-xs font-semibold dark:border-slate-700 dark:bg-slate-800/80"
         >
-          {{ showZh ? '中文' : 'English' }}
-          <span v-if="zhLoading" class="ml-1 animate-pulse">…</span>
-        </button>
+          <button
+            v-for="m in MODES"
+            :key="m.id"
+            type="button"
+            class="rounded-md px-2 py-1 transition sm:px-2.5"
+            :class="
+              mode === m.id
+                ? 'bg-white text-indigo-600 shadow-sm dark:bg-slate-900 dark:text-indigo-300'
+                : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
+            "
+            @click="quiz.setMode(m.id)"
+          >
+            {{ m.label }}<span v-if="zhLoading && m.id === 'zh'" class="ml-0.5 animate-pulse">…</span>
+          </button>
+        </div>
         <button
           type="button"
-          class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm transition hover:bg-white dark:border-slate-700 dark:hover:bg-slate-800"
+          class="rounded-lg border border-slate-300 px-2 py-1.5 text-sm transition hover:bg-white dark:border-slate-700 dark:hover:bg-slate-800 sm:px-2.5"
           :aria-label="'切換主題'"
           @click="theme.toggle"
         >
@@ -114,7 +134,36 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
       <!-- Question -->
       <template v-else-if="question">
         <div class="mb-4 text-center sm:mb-6">
-          <div class="flex items-center justify-center gap-3">
+          <template v-if="mode === 'cloze' && question.target.example">
+            <p class="mb-2 text-xs font-semibold uppercase tracking-wider text-indigo-500 dark:text-indigo-400">
+              Part 5 克漏字
+            </p>
+            <p class="text-lg font-semibold leading-relaxed text-slate-800 dark:text-slate-100 sm:text-xl">
+              {{
+                status === 'answered'
+                  ? question.target.example
+                  : blankExample(question.target.example, question.target.word)
+              }}
+            </p>
+            <div
+              v-if="status === 'answered'"
+              class="mt-3 flex items-center justify-center gap-2"
+            >
+              <span class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400">
+                {{ question.target.word }}
+              </span>
+              <button
+                type="button"
+                class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-sm text-indigo-600 transition hover:bg-indigo-200 dark:bg-indigo-500/20 dark:text-indigo-300"
+                :class="{ 'animate-pulse': speaking }"
+                aria-label="播放發音"
+                @click="speak(question.target.word, question.target.audio)"
+              >
+                🔊
+              </button>
+            </div>
+          </template>
+          <div v-else class="flex items-center justify-center gap-3">
             <h1 class="break-all text-3xl font-extrabold tracking-tight min-[380px]:text-4xl sm:text-5xl">
               {{ question.target.word }}
             </h1>
@@ -149,6 +198,8 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
             :index="i"
             :text="optionText(c)"
             :word="c.word"
+            :zh="c.zh"
+            :is-cloze="mode === 'cloze'"
             :answered="status === 'answered'"
             :is-target="c.word === question.target.word"
             :is-selected="c.word === selected"

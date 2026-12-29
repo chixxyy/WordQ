@@ -20,3 +20,5 @@ export interface Question {
 }
 
 export type Status = 'loading' | 'answering' | 'answered' | 'error'
+
+export type QuizMode = 'zh' | 'en' | 'cloze'
