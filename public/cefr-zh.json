@@ -1,0 +1,1507 @@
+[
+  [
+    "apple",
+    "A1",
+    "noun",
+    "蘋果",
+    "I eat an apple every morning."
+  ],
+  [
+    "water",
+    "A1",
+    "noun",
+    "水",
+    "Please drink more water today."
+  ],
+  [
+    "book",
+    "A1",
+    "noun",
+    "書本",
+    "She is reading a good book."
+  ],
+  [
+    "house",
+    "A1",
+    "noun",
+    "房子",
+    "They bought a small house near the park."
+  ],
+  [
+    "friend",
+    "A1",
+    "noun",
+    "朋友",
+    "He met an old friend at the station."
+  ],
+  [
+    "school",
+    "A1",
+    "noun",
+    "學校",
+    "The children walk to school together."
+  ],
+  [
+    "family",
+    "A1",
+    "noun",
+    "家庭",
+    "My family eats dinner at seven."
+  ],
+  [
+    "money",
+    "A1",
+    "noun",
+    "金錢",
+    "Save some money for your trip."
+  ],
+  [
+    "morning",
+    "A1",
+    "noun",
+    "早上",
+    "It is very cool in the morning."
+  ],
+  [
+    "night",
+    "A1",
+    "noun",
+    "夜晚",
+    "The city looks bright at night."
+  ],
+  [
+    "train",
+    "A1",
+    "noun",
+    "火車",
+    "The morning train arrives on time."
+  ],
+  [
+    "station",
+    "A1",
+    "noun",
+    "車站",
+    "I will wait for you outside the station."
+  ],
+  [
+    "street",
+    "A1",
+    "noun",
+    "街道",
+    "There is a bakery on this street."
+  ],
+  [
+    "coffee",
+    "A1",
+    "noun",
+    "咖啡",
+    "I need a cup of hot coffee."
+  ],
+  [
+    "bread",
+    "A1",
+    "noun",
+    "麵包",
+    "She bought fresh bread for breakfast."
+  ],
+  [
+    "ticket",
+    "A1",
+    "noun",
+    "票券",
+    "Keep your train ticket in your bag."
+  ],
+  [
+    "phone",
+    "A1",
+    "noun",
+    "電話",
+    "My phone battery is almost dead."
+  ],
+  [
+    "table",
+    "A1",
+    "noun",
+    "桌子",
+    "Put the keys on the table."
+  ],
+  [
+    "window",
+    "A1",
+    "noun",
+    "窗戶",
+    "Open the window to let fresh air in."
+  ],
+  [
+    "weather",
+    "A1",
+    "noun",
+    "天氣",
+    "The weather is sunny and warm today."
+  ],
+  [
+    "happy",
+    "A1",
+    "adjective",
+    "快樂的",
+    "She felt happy after hearing the news."
+  ],
+  [
+    "busy",
+    "A1",
+    "adjective",
+    "忙碌的",
+    "I have a very busy schedule this week."
+  ],
+  [
+    "tired",
+    "A1",
+    "adjective",
+    "疲累的",
+    "He was too tired to cook dinner."
+  ],
+  [
+    "early",
+    "A1",
+    "adjective",
+    "早的",
+    "We caught an early bus to work."
+  ],
+  [
+    "quiet",
+    "A1",
+    "adjective",
+    "安靜的",
+    "The library is always quiet."
+  ],
+  [
+    "cheap",
+    "A1",
+    "adjective",
+    "便宜的",
+    "This noodle shop is delicious and cheap."
+  ],
+  [
+    "clean",
+    "A1",
+    "adjective",
+    "乾淨的",
+    "Keep your room clean and tidy."
+  ],
+  [
+    "open",
+    "A1",
+    "verb",
+    "打開",
+    "Please open your books to page ten."
+  ],
+  [
+    "learn",
+    "A1",
+    "verb",
+    "學習",
+    "I want to learn a few words every day."
+  ],
+  [
+    "travel",
+    "A1",
+    "verb",
+    "旅行",
+    "They love to travel by train."
+  ],
+  [
+    "sleep",
+    "A1",
+    "verb",
+    "睡覺",
+    "Try to sleep for eight hours."
+  ],
+  [
+    "listen",
+    "A1",
+    "verb",
+    "聆聽",
+    "I listen to podcasts on the subway."
+  ],
+  [
+    "walk",
+    "A1",
+    "verb",
+    "走路",
+    "It takes ten minutes to walk home."
+  ],
+  [
+    "drink",
+    "A1",
+    "verb",
+    "喝",
+    "Do you want to drink some tea?"
+  ],
+  [
+    "buy",
+    "A1",
+    "verb",
+    "購買",
+    "I need to buy milk on the way home."
+  ],
+  [
+    "help",
+    "A1",
+    "verb",
+    "幫助",
+    "Thank you for helping me carry this."
+  ],
+  [
+    "airport",
+    "A2",
+    "noun",
+    "機場",
+    "We arrived at the airport two hours early."
+  ],
+  [
+    "luggage",
+    "A2",
+    "noun",
+    "行李",
+    "Don't leave your luggage unattended."
+  ],
+  [
+    "bridge",
+    "A2",
+    "noun",
+    "橋樑",
+    "The bus crossed a long bridge over the river."
+  ],
+  [
+    "corner",
+    "A2",
+    "noun",
+    "轉角",
+    "There is a convenience store on the corner."
+  ],
+  [
+    "calendar",
+    "A2",
+    "noun",
+    "行事曆",
+    "Mark the meeting date on your calendar."
+  ],
+  [
+    "message",
+    "A2",
+    "noun",
+    "訊息",
+    "I sent you a message an hour ago."
+  ],
+  [
+    "neighbor",
+    "A2",
+    "noun",
+    "鄰居",
+    "Our neighbor always greets us warmly."
+  ],
+  [
+    "medicine",
+    "A2",
+    "noun",
+    "藥物",
+    "Take this medicine after meals."
+  ],
+  [
+    "receipt",
+    "A2",
+    "noun",
+    "收據",
+    "Please keep the receipt if you need a refund."
+  ],
+  [
+    "umbrella",
+    "A2",
+    "noun",
+    "雨傘",
+    "Bring an umbrella because it might rain."
+  ],
+  [
+    "traffic",
+    "A2",
+    "noun",
+    "交通",
+    "Traffic is heavy during rush hour."
+  ],
+  [
+    "journey",
+    "A2",
+    "noun",
+    "旅程",
+    "The journey took nearly three hours."
+  ],
+  [
+    "mistake",
+    "A2",
+    "noun",
+    "錯誤",
+    "Everyone makes a mistake sometimes."
+  ],
+  [
+    "habit",
+    "A2",
+    "noun",
+    "習慣",
+    "Reading daily is a great habit."
+  ],
+  [
+    "reason",
+    "A2",
+    "noun",
+    "原因",
+    "What is the reason for the delay?"
+  ],
+  [
+    "crowded",
+    "A2",
+    "adjective",
+    "擁擠的",
+    "The train is always crowded at eight."
+  ],
+  [
+    "polite",
+    "A2",
+    "adjective",
+    "有禮貌的",
+    "The staff at the hotel were very polite."
+  ],
+  [
+    "borrow",
+    "A2",
+    "verb",
+    "借入",
+    "May I borrow your charger for a minute?"
+  ],
+  [
+    "forget",
+    "A2",
+    "verb",
+    "忘記",
+    "Don't forget to lock the door."
+  ],
+  [
+    "prepare",
+    "A2",
+    "verb",
+    "準備",
+    "She needs time to prepare her slides."
+  ],
+  [
+    "choose",
+    "A2",
+    "verb",
+    "選擇",
+    "Choose the answer that fits best."
+  ],
+  [
+    "decide",
+    "A2",
+    "verb",
+    "決定",
+    "We still haven't decided where to eat."
+  ],
+  [
+    "explain",
+    "A2",
+    "verb",
+    "解釋",
+    "Could you explain that rule again?"
+  ],
+  [
+    "improve",
+    "A2",
+    "verb",
+    "改善",
+    "Daily practice will improve your memory."
+  ],
+  [
+    "notice",
+    "A2",
+    "verb",
+    "注意到",
+    "Did you notice the new sign outside?"
+  ],
+  [
+    "promise",
+    "A2",
+    "verb",
+    "承諾",
+    "He promised to call me after work."
+  ],
+  [
+    "repair",
+    "A2",
+    "verb",
+    "修理",
+    "The mechanic will repair the bike tomorrow."
+  ],
+  [
+    "repeat",
+    "A2",
+    "verb",
+    "重複",
+    "Please repeat that sentence more slowly."
+  ],
+  [
+    "return",
+    "A2",
+    "verb",
+    "返回／歸還",
+    "Remember to return the library books."
+  ],
+  [
+    "spend",
+    "A2",
+    "verb",
+    "花費",
+    "She spends an hour commuting every day."
+  ],
+  [
+    "arrive",
+    "A2",
+    "verb",
+    "抵達",
+    "The subway will arrive in two minutes."
+  ],
+  [
+    "cancel",
+    "A2",
+    "verb",
+    "取消",
+    "They had to cancel the outdoor event."
+  ],
+  [
+    "deliver",
+    "A2",
+    "verb",
+    "配送／遞送",
+    "The package will be delivered tomorrow."
+  ],
+  [
+    "prefer",
+    "A2",
+    "verb",
+    "偏好",
+    "I prefer iced coffee over hot tea."
+  ],
+  [
+    "useful",
+    "A2",
+    "adjective",
+    "有用的",
+    "This app is really useful for commuting."
+  ],
+  [
+    "healthy",
+    "A2",
+    "adjective",
+    "健康的",
+    "Walking daily keeps your body healthy."
+  ],
+  [
+    "schedule",
+    "B1",
+    "noun",
+    "行程表",
+    "My schedule is packed until Friday."
+  ],
+  [
+    "deadline",
+    "B1",
+    "noun",
+    "截止期限",
+    "We must finish the report before the deadline."
+  ],
+  [
+    "budget",
+    "B1",
+    "noun",
+    "預算",
+    "The team stayed within the monthly budget."
+  ],
+  [
+    "balance",
+    "B1",
+    "noun",
+    "平衡",
+    "Find a healthy balance between work and rest."
+  ],
+  [
+    "benefit",
+    "B1",
+    "noun",
+    "好處／益處",
+    "Regular exercise brings many benefits."
+  ],
+  [
+    "challenge",
+    "B1",
+    "noun",
+    "挑戰",
+    "Learning a new language is a fun challenge."
+  ],
+  [
+    "delay",
+    "B1",
+    "noun",
+    "延誤",
+    "There was a ten-minute delay on the red line."
+  ],
+  [
+    "effort",
+    "B1",
+    "noun",
+    "努力",
+    "Success takes steady effort over time."
+  ],
+  [
+    "feature",
+    "B1",
+    "noun",
+    "功能／特色",
+    "Offline mode is my favorite feature."
+  ],
+  [
+    "feedback",
+    "B1",
+    "noun",
+    "回饋意見",
+    "Thanks for giving honest feedback on my draft."
+  ],
+  [
+    "goal",
+    "B1",
+    "noun",
+    "目標",
+    "My goal is to read ten books this year."
+  ],
+  [
+    "income",
+    "B1",
+    "noun",
+    "收入",
+    "Her income increased after the promotion."
+  ],
+  [
+    "option",
+    "B1",
+    "noun",
+    "選項",
+    "We have two options for lunch today."
+  ],
+  [
+    "policy",
+    "B1",
+    "noun",
+    "政策",
+    "The company updated its remote work policy."
+  ],
+  [
+    "quality",
+    "B1",
+    "noun",
+    "品質",
+    "Good quality matters more than low price."
+  ],
+  [
+    "achieve",
+    "B1",
+    "verb",
+    "達成",
+    "You can achieve your target with focus."
+  ],
+  [
+    "avoid",
+    "B1",
+    "verb",
+    "避免",
+    "Try to avoid checking your phone in bed."
+  ],
+  [
+    "compare",
+    "B1",
+    "verb",
+    "比較",
+    "Compare the prices before buying online."
+  ],
+  [
+    "confirm",
+    "B1",
+    "verb",
+    "確認",
+    "Please confirm your seat reservation."
+  ],
+  [
+    "consider",
+    "B1",
+    "verb",
+    "考慮",
+    "We should consider a backup plan."
+  ],
+  [
+    "manage",
+    "B1",
+    "verb",
+    "管理／設法",
+    "She manages two projects at once."
+  ],
+  [
+    "prevent",
+    "B1",
+    "verb",
+    "預防",
+    "Washing hands helps prevent illness."
+  ],
+  [
+    "reduce",
+    "B1",
+    "verb",
+    "減少",
+    "Caching helps reduce API requests."
+  ],
+  [
+    "recommend",
+    "B1",
+    "verb",
+    "推薦",
+    "Can you recommend a good restaurant nearby?"
+  ],
+  [
+    "available",
+    "B1",
+    "adjective",
+    "可用的／有空的",
+    "Is this seat available?"
+  ],
+  [
+    "efficient",
+    "B1",
+    "adjective",
+    "有效率的",
+    "The new workflow is much more efficient."
+  ],
+  [
+    "familiar",
+    "B1",
+    "adjective",
+    "熟悉的",
+    "That melody sounds very familiar to me."
+  ],
+  [
+    "flexible",
+    "B1",
+    "adjective",
+    "彈性的",
+    "The company offers flexible working hours."
+  ],
+  [
+    "reliable",
+    "B1",
+    "adjective",
+    "可靠的",
+    "The train system here is very reliable."
+  ],
+  [
+    "similar",
+    "B1",
+    "adjective",
+    "相似的",
+    "These two words have similar meanings."
+  ],
+  [
+    "urgent",
+    "B1",
+    "adjective",
+    "緊急的",
+    "I need to reply to an urgent email."
+  ],
+  [
+    "patient",
+    "B1",
+    "adjective",
+    "有耐心的",
+    "Be patient when learning new vocabulary."
+  ],
+  [
+    "convenient",
+    "B1",
+    "adjective",
+    "方便的",
+    "Mobile payment is very convenient."
+  ],
+  [
+    "confident",
+    "B1",
+    "adjective",
+    "有自信的",
+    "She felt confident before the interview."
+  ],
+  [
+    "temporary",
+    "B1",
+    "adjective",
+    "暫時的",
+    "This is only a temporary solution."
+  ],
+  [
+    "typical",
+    "B1",
+    "adjective",
+    "典型的",
+    "Rain is typical in Taipei during winter."
+  ],
+  [
+    "approach",
+    "B2",
+    "noun",
+    "方法／途徑",
+    "We need a practical approach to this problem."
+  ],
+  [
+    "assumption",
+    "B2",
+    "noun",
+    "假設",
+    "Never make decisions based on a wrong assumption."
+  ],
+  [
+    "commitment",
+    "B2",
+    "noun",
+    "承諾／投入",
+    "Learning daily requires real commitment."
+  ],
+  [
+    "consequence",
+    "B2",
+    "noun",
+    "後果",
+    "Ignoring warnings can lead to serious consequences."
+  ],
+  [
+    "constraint",
+    "B2",
+    "noun",
+    "限制條件",
+    "Time is our biggest constraint right now."
+  ],
+  [
+    "context",
+    "B2",
+    "noun",
+    "脈絡／語境",
+    "You can guess the meaning from the context."
+  ],
+  [
+    "decline",
+    "B2",
+    "verb",
+    "下降／婉拒",
+    "He politely declined the invitation."
+  ],
+  [
+    "distinguish",
+    "B2",
+    "verb",
+    "區分",
+    "It is hard to distinguish the two accents."
+  ],
+  [
+    "enhance",
+    "B2",
+    "verb",
+    "提升／強化",
+    "Good lighting can enhance the room's mood."
+  ],
+  [
+    "evaluate",
+    "B2",
+    "verb",
+    "評估",
+    "We need to evaluate the cost before starting."
+  ],
+  [
+    "hesitate",
+    "B2",
+    "verb",
+    "猶豫",
+    "Don't hesitate to ask if anything is unclear."
+  ],
+  [
+    "implement",
+    "B2",
+    "verb",
+    "實作／執行",
+    "The team will implement caching this sprint."
+  ],
+  [
+    "negotiate",
+    "B2",
+    "verb",
+    "協商／談判",
+    "They are negotiating a better contract."
+  ],
+  [
+    "overcome",
+    "B2",
+    "verb",
+    "克服",
+    "She worked hard to overcome stage fright."
+  ],
+  [
+    "persuade",
+    "B2",
+    "verb",
+    "說服",
+    "He persuaded the client to try the demo."
+  ],
+  [
+    "postpone",
+    "B2",
+    "verb",
+    "延後",
+    "Let's postpone the meeting until Monday."
+  ],
+  [
+    "accurate",
+    "B2",
+    "adjective",
+    "準確的",
+    "Make sure the translation is accurate."
+  ],
+  [
+    "adequate",
+    "B2",
+    "adjective",
+    "足夠的",
+    "Is the storage space adequate for our needs?"
+  ],
+  [
+    "crucial",
+    "B2",
+    "adjective",
+    "關鍵的",
+    "Sleep is crucial for long-term memory."
+  ],
+  [
+    "diverse",
+    "B2",
+    "adjective",
+    "多元的",
+    "The city is known for its diverse food culture."
+  ],
+  [
+    "essential",
+    "B2",
+    "adjective",
+    "不可或缺的",
+    "Offline support is essential on the subway."
+  ],
+  [
+    "inevitable",
+    "B2",
+    "adjective",
+    "不可避免的",
+    "Delays are inevitable during a typhoon."
+  ],
+  [
+    "moderate",
+    "B2",
+    "adjective",
+    "適度的",
+    "Moderate exercise improves daily energy."
+  ],
+  [
+    "obvious",
+    "B2",
+    "adjective",
+    "明顯的",
+    "The benefit of caching is obvious."
+  ],
+  [
+    "persistent",
+    "B2",
+    "adjective",
+    "持續的／堅持的",
+    "Persistent effort beats cramming every time."
+  ],
+  [
+    "relevant",
+    "B2",
+    "adjective",
+    "相關的",
+    "Focus only on the most relevant details."
+  ],
+  [
+    "significant",
+    "B2",
+    "adjective",
+    "顯著的／重大的",
+    "There was a significant drop in errors."
+  ],
+  [
+    "subtle",
+    "B2",
+    "adjective",
+    "細微的",
+    "There is a subtle difference between the words."
+  ],
+  [
+    "sufficient",
+    "B2",
+    "adjective",
+    "充足的",
+    "Five minutes a day is sufficient to start."
+  ],
+  [
+    "transparent",
+    "B2",
+    "adjective",
+    "透明的",
+    "We should keep pricing completely transparent."
+  ],
+  [
+    "vulnerable",
+    "B2",
+    "adjective",
+    "脆弱的／易受影響的",
+    "The system is vulnerable to sudden spikes."
+  ],
+  [
+    "comprehensive",
+    "B2",
+    "adjective",
+    "全面的",
+    "She wrote a comprehensive review of the plan."
+  ],
+  [
+    "consistent",
+    "B2",
+    "adjective",
+    "一致的／持續的",
+    "Be consistent with your daily practice."
+  ],
+  [
+    "domestic",
+    "B2",
+    "adjective",
+    "國內的／家庭的",
+    "Domestic flights take less than an hour."
+  ],
+  [
+    "dramatic",
+    "B2",
+    "adjective",
+    "劇烈的／戲劇性的",
+    "There was a dramatic change in the weather."
+  ],
+  [
+    "ambiguous",
+    "C1",
+    "adjective",
+    "模稜兩可的",
+    "The wording of the contract is ambiguous."
+  ],
+  [
+    "coherent",
+    "C1",
+    "adjective",
+    "連貫的／條理分明的",
+    "She presented a coherent argument."
+  ],
+  [
+    "compelling",
+    "C1",
+    "adjective",
+    "令人信服的",
+    "He made a compelling case for the redesign."
+  ],
+  [
+    "concise",
+    "C1",
+    "adjective",
+    "簡潔的",
+    "Keep your error messages clear and concise."
+  ],
+  [
+    "contemporary",
+    "C1",
+    "adjective",
+    "當代的",
+    "The museum features contemporary art."
+  ],
+  [
+    "deteriorate",
+    "C1",
+    "verb",
+    "惡化",
+    "Air quality began to deteriorate overnight."
+  ],
+  [
+    "diminish",
+    "C1",
+    "verb",
+    "減少／削弱",
+    "Lack of sleep can diminish your focus."
+  ],
+  [
+    "endorse",
+    "C1",
+    "verb",
+    "背書／支持",
+    "The committee voted to endorse the proposal."
+  ],
+  [
+    "facilitate",
+    "C1",
+    "verb",
+    "促進／協助",
+    "Good tooling facilitates faster releases."
+  ],
+  [
+    "fluctuate",
+    "C1",
+    "verb",
+    "波動",
+    "Currency rates fluctuate throughout the day."
+  ],
+  [
+    "incentive",
+    "C1",
+    "noun",
+    "誘因／動機",
+    "Streaks give users an incentive to return."
+  ],
+  [
+    "integrity",
+    "C1",
+    "noun",
+    "誠信／完整性",
+    "Data integrity matters in local caches."
+  ],
+  [
+    "mitigate",
+    "C1",
+    "verb",
+    "減緩／降低",
+    "Circuit breakers mitigate API outages."
+  ],
+  [
+    "nuance",
+    "C1",
+    "noun",
+    "細微差別",
+    "Translations often lose the original nuance."
+  ],
+  [
+    "obsolete",
+    "C1",
+    "adjective",
+    "過時的／淘汰的",
+    "That format became obsolete years ago."
+  ],
+  [
+    "pragmatic",
+    "C1",
+    "adjective",
+    "務實的",
+    "Let's take a pragmatic approach to shipping."
+  ],
+  [
+    "prevalent",
+    "C1",
+    "adjective",
+    "普遍的",
+    "Remote work is more prevalent than before."
+  ],
+  [
+    "proficiency",
+    "C1",
+    "noun",
+    "熟練度",
+    "Daily reading builds English proficiency."
+  ],
+  [
+    "resilient",
+    "C1",
+    "adjective",
+    "有韌性的",
+    "A resilient app still works offline."
+  ],
+  [
+    "scrutinize",
+    "C1",
+    "verb",
+    "仔細審查",
+    "Engineers scrutinize every edge case."
+  ],
+  [
+    "substantiate",
+    "C1",
+    "verb",
+    "證實／舉證",
+    "Please substantiate your claim with data."
+  ],
+  [
+    "tangible",
+    "C1",
+    "adjective",
+    "具體的／有形的",
+    "We saw tangible gains in load time."
+  ],
+  [
+    "tenuous",
+    "C1",
+    "adjective",
+    "薄弱的",
+    "The link between the two events is tenuous."
+  ],
+  [
+    "unanimous",
+    "C1",
+    "adjective",
+    "一致通過的",
+    "The team reached a unanimous decision."
+  ],
+  [
+    "versatile",
+    "C1",
+    "adjective",
+    "多才多藝的／多用途的",
+    "TypeScript is a versatile tool for web apps."
+  ],
+  [
+    "viable",
+    "C1",
+    "adjective",
+    "可行的",
+    "A local word bank is a viable solution."
+  ],
+  [
+    "volatile",
+    "C1",
+    "adjective",
+    "不穩定的／易變的",
+    "Free API quotas can be volatile."
+  ],
+  [
+    "allocate",
+    "C1",
+    "verb",
+    "分配",
+    "Allocate ten minutes each morning to review."
+  ],
+  [
+    "arbitrarily",
+    "C1",
+    "adverb",
+    "任意地",
+    "Don't pick thresholds arbitrarily."
+  ],
+  [
+    "benchmark",
+    "C1",
+    "noun",
+    "基準指標",
+    "Latency is our primary benchmark."
+  ],
+  [
+    "cognitive",
+    "C1",
+    "adjective",
+    "認知的",
+    "Spaced repetition boosts cognitive recall."
+  ],
+  [
+    "consolidate",
+    "C1",
+    "verb",
+    "鞏固／整合",
+    "Sleep helps consolidate new vocabulary."
+  ],
+  [
+    "exhaustive",
+    "C1",
+    "adjective",
+    "詳盡的",
+    "We ran an exhaustive check on the cache."
+  ],
+  [
+    "implicit",
+    "C1",
+    "adjective",
+    "隱含的",
+    "There was an implicit agreement among us."
+  ],
+  [
+    "inherent",
+    "C1",
+    "adjective",
+    "固有的",
+    "Trade-offs are inherent in engineering."
+  ],
+  [
+    "negligible",
+    "C1",
+    "adjective",
+    "微不足道的",
+    "The JSON file size is negligible."
+  ],
+  [
+    "alleviate",
+    "C2",
+    "verb",
+    "減輕／緩和",
+    "Offline caching helps alleviate network pain."
+  ],
+  [
+    "anomalous",
+    "C2",
+    "adjective",
+    "異常的",
+    "The logs showed an anomalous spike in 429s."
+  ],
+  [
+    "candor",
+    "C2",
+    "noun",
+    "坦率",
+    "I appreciate your candor during the review."
+  ],
+  [
+    "circumvent",
+    "C2",
+    "verb",
+    "規避／繞過",
+    "Local data helps circumvent daily quotas."
+  ],
+  [
+    "conundrum",
+    "C2",
+    "noun",
+    "難題",
+    "Balancing cost and quality is a classic conundrum."
+  ],
+  [
+    "corroborate",
+    "C2",
+    "verb",
+    "佐證／確認",
+    "The metrics corroborate our hypothesis."
+  ],
+  [
+    "dichotomy",
+    "C2",
+    "noun",
+    "二分法／對立",
+    "Avoid a false dichotomy between speed and quality."
+  ],
+  [
+    "ephemeral",
+    "C2",
+    "adjective",
+    "短暫的",
+    "In-memory caches are ephemeral by nature."
+  ],
+  [
+    "equivocal",
+    "C2",
+    "adjective",
+    "含糊的／雙關的",
+    "The API returned an equivocal status code."
+  ],
+  [
+    "esoteric",
+    "C2",
+    "adjective",
+    "晦澀的／冷僻的",
+    "Rare words can feel esoteric to learners."
+  ],
+  [
+    "exacerbate",
+    "C2",
+    "verb",
+    "加劇／惡化",
+    "Blind retries exacerbate rate-limit errors."
+  ],
+  [
+    "fastidious",
+    "C2",
+    "adjective",
+    "挑剔的／講究細節的",
+    "She is fastidious about translation accuracy."
+  ],
+  [
+    "idiosyncratic",
+    "C2",
+    "adjective",
+    "獨特的／奇特的",
+    "Every dictionary API has idiosyncratic quirks."
+  ],
+  [
+    "immutable",
+    "C2",
+    "adjective",
+    "不可變的",
+    "Treat cached entries as immutable objects."
+  ],
+  [
+    "inadvertently",
+    "C2",
+    "adverb",
+    "無意中",
+    "We inadvertently cached failed responses."
+  ],
+  [
+    "incongruous",
+    "C2",
+    "adjective",
+    "不協調的",
+    "A wrong translation feels incongruous in context."
+  ],
+  [
+    "laconic",
+    "C2",
+    "adjective",
+    "簡短有力的",
+    "His laconic summary saved everyone time."
+  ],
+  [
+    "magnanimous",
+    "C2",
+    "adjective",
+    "寬宏大量的",
+    "She was magnanimous despite the setback."
+  ],
+  [
+    "malleable",
+    "C2",
+    "adjective",
+    "可塑的",
+    "Young habits are surprisingly malleable."
+  ],
+  [
+    "ostensible",
+    "C2",
+    "adjective",
+    "表面上的",
+    "The ostensible cause was a network timeout."
+  ],
+  [
+    "paradigm",
+    "C2",
+    "noun",
+    "典範／模式",
+    "Offline-first is a useful paradigm for mobile."
+  ],
+  [
+    "pernicious",
+    "C2",
+    "adjective",
+    "有害的／惡性的",
+    "Silent failures are a pernicious bug class."
+  ],
+  [
+    "perspicacious",
+    "C2",
+    "adjective",
+    "敏銳的／洞察力強的",
+    "A perspicacious review catches edge cases early."
+  ],
+  [
+    "ubiquitous",
+    "C2",
+    "adjective",
+    "無所不在的",
+    "Smartphones are ubiquitous on the commute."
+  ],
+  [
+    "vacillate",
+    "C2",
+    "verb",
+    "搖擺不定",
+    "Stop vacillating and ship the first version."
+  ],
+  [
+    "verisimilitude",
+    "C2",
+    "noun",
+    "逼真性",
+    "Real examples lend verisimilitude to definitions."
+  ],
+  [
+    "proclivity",
+    "C2",
+    "noun",
+    "傾向",
+    "He has a proclivity for picking hard words."
+  ],
+  [
+    "recalcitrant",
+    "C2",
+    "adjective",
+    "難以駕馭的／頑固的",
+    "Caching tamed the recalcitrant API."
+  ],
+  [
+    "salient",
+    "C2",
+    "adjective",
+    "顯著的／突出的",
+    "Focus on the most salient point first."
+  ],
+  [
+    "serendipity",
+    "C2",
+    "noun",
+    "意外之喜",
+    "Finding a clean word list felt like serendipity."
+  ],
+  [
+    "spurious",
+    "C2",
+    "adjective",
+    "虛假的／偽造的",
+    "Filter out spurious machine translations."
+  ],
+  [
+    "stoic",
+    "C2",
+    "adjective",
+    "冷靜克制的",
+    "He stayed stoic when the train stalled."
+  ],
+  [
+    "tacit",
+    "C2",
+    "adjective",
+    "默契的／心照不宣的",
+    "There was a tacit rule against repeating words."
+  ],
+  [
+    "truculent",
+    "C2",
+    "adjective",
+    "好鬥的／具攻擊性的",
+    "The debate never turned truculent."
+  ],
+  [
+    "venerable",
+    "C2",
+    "adjective",
+    "值得尊敬的／歷史悠久的",
+    "That venerable dictionary is still widely cited."
+  ],
+  [
+    "zealous",
+    "C2",
+    "adjective",
+    "熱衷的／狂熱的",
+    "She is a zealous learner on her morning ride."
+  ]
+]

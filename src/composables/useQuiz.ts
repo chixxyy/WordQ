@@ -44,10 +44,11 @@ interface SavedProgress {
   level: Level
   streak: number
   wrongStreak: number
+  answeredCount: number
 }
 
 function loadProgress(): SavedProgress {
-  const fallback: SavedProgress = { level: 'A1', streak: 0, wrongStreak: 0 }
+  const fallback: SavedProgress = { level: 'A1', streak: 0, wrongStreak: 0, answeredCount: 0 }
   try {
     const raw = localStorage.getItem(PROGRESS_KEY)
     if (!raw) return fallback
@@ -59,6 +60,7 @@ function loadProgress(): SavedProgress {
       level: validLevel,
       streak: clamp(p.streak, STREAK_TO_LEVEL_UP - 1),
       wrongStreak: clamp(p.wrongStreak, WRONG_TO_LEVEL_DOWN - 1),
+      answeredCount: clamp(p.answeredCount, 1_000_000),
     }
   } catch {
     return fallback
@@ -80,7 +82,7 @@ export function useQuiz() {
 
   const wrongBank = ref<WrongItem[]>(loadWrongBank())
   const wrongCount = computed(() => wrongBank.value.length)
-  let answeredCount = 0
+  const answeredCount = ref(saved.answeredCount)
 
   const saveWrongBank = () => {
     try {
@@ -117,7 +119,7 @@ export function useQuiz() {
   }
 
   function tryTakeReview(): Question | null {
-    if (answeredCount === 0 || answeredCount % REVIEW_EVERY !== 0) return null
+    if (answeredCount.value === 0 || answeredCount.value % REVIEW_EVERY !== 0) return null
     const now = Date.now()
     const due = wrongBank.value
       .filter((i) => i.nextAt <= now && i.word !== question.value?.target.word)
@@ -129,9 +131,32 @@ export function useQuiz() {
     return null
   }
 
-  watch([level, streak, wrongStreak], ([lv, st, ws]) => {
+  /** 手動立刻複習錯題本（略過冷卻時間） */
+  function reviewNow() {
+    if (wrongBank.value.length === 0) return
+    const sorted = [...wrongBank.value].sort((a, b) => {
+      const aOther = a.word === question.value?.target.word ? 1 : 0
+      const bOther = b.word === question.value?.target.word ? 1 : 0
+      if (aOther !== bOther) return aOther - bOther
+      return a.nextAt - b.nextAt
+    })
+    for (const item of sorted) {
+      const q = buildReviewQuestion(item.word, item.level, showZh.value)
+      if (!q) continue
+      question.value = q
+      selected.value = null
+      status.value = 'answering'
+      errorMsg.value = ''
+      return
+    }
+  }
+
+  watch([level, streak, wrongStreak, answeredCount], ([lv, st, ws, ac]) => {
     try {
-      localStorage.setItem(PROGRESS_KEY, JSON.stringify({ level: lv, streak: st, wrongStreak: ws }))
+      localStorage.setItem(
+        PROGRESS_KEY,
+        JSON.stringify({ level: lv, streak: st, wrongStreak: ws, answeredCount: ac }),
+      )
     } catch {
       /* ignore */
     }
@@ -215,7 +240,7 @@ export function useQuiz() {
     if (!q || status.value !== 'answering') return
     selected.value = word
     status.value = 'answered'
-    answeredCount++
+    answeredCount.value++
 
     if (word !== q.target.word) {
       recordWrong(q.target.word, q.level)
@@ -271,6 +296,6 @@ export function useQuiz() {
 
   return {
     level, streak, status, question, selected, showZh, zhLoading, banner, errorMsg, isCorrect, wrongCount,
-    load, answer, next, toggleZh,
+    load, answer, next, toggleZh, reviewNow,
   }
 }

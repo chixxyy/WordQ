@@ -44,12 +44,15 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
         >
           Level: {{ level }}
         </span>
-        <span
+        <button
           v-if="wrongCount > 0"
-          class="rounded-lg bg-amber-100 px-2.5 py-1 text-xs font-bold text-amber-700 dark:bg-amber-500/15 dark:text-amber-300"
+          type="button"
+          class="rounded-lg bg-amber-100 px-2.5 py-1 text-xs font-bold text-amber-700 transition hover:bg-amber-200 active:scale-95 dark:bg-amber-500/15 dark:text-amber-300 dark:hover:bg-amber-500/25"
+          title="立刻複習錯題"
+          @click="quiz.reviewNow"
         >
           錯題 {{ wrongCount }}
-        </span>
+        </button>
       </div>
       <div class="flex items-center gap-2">
         <button
@@ -167,8 +170,13 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
               {{ quiz.isCorrect.value ? '✅ 答對了！' : `❌ 答錯了，正確答案：${question.target.word}` }}
             </p>
             <p class="mt-1 opacity-90">
-              {{ question.target.definition }}
-              <span v-if="question.target.zh"> ／ {{ question.target.zh }}</span>
+              <template v-if="question.target.definition">
+                {{ question.target.definition }}
+                <span v-if="question.target.zh"> ／ {{ question.target.zh }}</span>
+              </template>
+              <template v-else-if="question.target.zh">
+                {{ question.target.zh }}
+              </template>
             </p>
             <p v-if="!quiz.isCorrect.value" class="mt-2 italic opacity-90">
               “{{ question.target.example ?? '（此字查無例句）' }}”

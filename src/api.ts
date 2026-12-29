@@ -121,6 +121,73 @@ const tagWordLevel = (w: string, lv: Level) => {
   s.add(w)
 }
 
+/* ---------- 本地 CEFR 繁中單字庫 (/cefr-zh.json) ---------- */
+
+type LocalBankRow = [word: string, level: Level, pos: string, zh: string, example?: string]
+const localEntries = new Map<string, WordEntry>()
+const localByLevel = new Map<Level, WordEntry[]>()
+let localBankPromise: Promise<void> | null = null
+
+function loadLocalBank(): Promise<void> {
+  if (!localBankPromise) {
+    localBankPromise = fetch('/cefr-zh.json')
+      .then((r) => (r.ok ? (r.json() as Promise<LocalBankRow[]>) : []))
+      .then((rows) => {
+        for (const [word, lv, pos, zh, example] of rows) {
+          const entry: WordEntry = { word, pos, zh, example, definition: '' }
+          localEntries.set(word, entry)
+          let list = localByLevel.get(lv)
+          if (!list) localByLevel.set(lv, (list = []))
+          list.push(entry)
+        }
+      })
+      .catch(() => {
+        localBankPromise = null // 失敗不鎖死，下次可重試
+      })
+  }
+  return localBankPromise
+}
+
+/** 合併本地繁中資料與 Dictionary API 快取（音標／音檔／英文定義） */
+function hydrateLocal(e: WordEntry): WordEntry {
+  const dict = dictStore.get(e.word)
+  if (!dict) return { ...e }
+  return {
+    ...dict,
+    zh: e.zh ?? zhStore.get(e.word) ?? undefined,
+    example: dict.example ?? e.example,
+  }
+}
+
+function getKnownZh(word: string): string | undefined {
+  return localEntries.get(word)?.zh ?? zhStore.get(word) ?? undefined
+}
+
+function buildFromLocalBank(level: Level, used: Set<string>): Question | null {
+  const list = localByLevel.get(level)
+  if (!list || list.length < 4) return null
+  const fresh = list.filter((e) => !used.has(e.word))
+  if (fresh.length < 1) return null
+  const target = fresh[Math.floor(Math.random() * fresh.length)]
+  const seenZh = new Set<string>(target.zh ? [target.zh] : [])
+  const rest: WordEntry[] = []
+  for (const e of shuffle(list)) {
+    if (e.word === target.word || !e.zh || seenZh.has(e.zh)) continue
+    seenZh.add(e.zh)
+    rest.push(e)
+  }
+  if (rest.length < 3) return null
+  const distractors = [
+    ...shuffle(rest.filter((e) => e.pos === target.pos)),
+    ...shuffle(rest.filter((e) => e.pos !== target.pos)),
+  ].slice(0, 3)
+  return {
+    level,
+    target: hydrateLocal(target),
+    choices: shuffle([hydrateLocal(target), ...distractors.map(hydrateLocal)]),
+  }
+}
+
 /* ---------- 難度設定 (Datamuse 字頻：每百萬字出現次數) ---------- */
 
 interface Band {
@@ -438,6 +505,13 @@ export async function buildQuestion(
   used: Set<string>,
   requireZh = false,
 ): Promise<Question> {
+  // 中文模式優先使用本地 CEFR 繁中單字庫（0 額度、100% 精準繁中、完全離線可用）
+  await loadLocalBank()
+  if (requireZh) {
+    const localQ = buildFromLocalBank(level, used)
+    if (localQ) return localQ
+  }
+
   // 先嘗試 0 請求本地快取（鎖定語言模式，即使 MyMemory 熔斷，有快取的中文題照出）
   const cachedQ = buildFromCache(level, used, requireZh)
   if (cachedQ) return cachedQ
@@ -453,7 +527,7 @@ export async function buildQuestion(
 
   // 保底：優先回收同語言本地快取（中文模式絕不隨便變英文）
   if (requireZh) {
-    const fbZh = buildFallbackFromCache(level, true)
+    const fbZh = buildFallbackFromCache(level, true) ?? buildFromLocalBank(level, new Set())
     if (fbZh) return fbZh
     // 只有本地完全沒有 ≥4 個中文快取字（例如全新環境＋斷網/額度全爆）才退英文
     const fbEn = (await tryBuild(level, used, false).catch(() => null)) ?? buildFallbackFromCache(level, false)
@@ -465,34 +539,47 @@ export async function buildQuestion(
   throw new Error('無法取得題目，請檢查網路後重試')
 }
 
-/** 錯題複習組題：0 API 請求，目標字與 3 個干擾項都取自本地快取 */
+/** 錯題複習組題：0 API 請求，目標字與 3 個干擾項優先取自本地單字庫與快取 */
 export function buildReviewQuestion(
   word: string,
   level: Level,
   requireZh: boolean,
 ): Question | null {
-  const raw = dictStore.get(word)
-  if (!raw || raw.definition.length >= 160) return null
-  const targetZh = zhStore.get(word) ?? undefined
+  const local = localEntries.get(word)
+  const dict = dictStore.get(word)
+  const targetZh = getKnownZh(word)
   if (requireZh && !targetZh) return null
-  const target: WordEntry = { ...raw, zh: targetZh }
+  if (!requireZh && (!dict || dict.definition.length >= 160)) return null
+  if (!local && !dict) return null
 
-  const levelList = [...(levelWords.get(level) ?? [])]
+  const target: WordEntry = local
+    ? hydrateLocal(local)
+    : { ...dict!, zh: targetZh }
+
   const seenZh = new Set<string>(targetZh ? [targetZh] : [])
   const pool: WordEntry[] = []
 
-  for (const source of [levelList, dictStore.keys()]) {
-    for (const w of shuffle(source)) {
-      if (w === word || pool.some((e) => e.word === w)) continue
-      const entry = dictStore.get(w)
-      if (!entry || entry.definition.length >= 160) continue
-      const zh = zhStore.get(w) ?? undefined
-      if (requireZh && (!zh || seenZh.has(zh))) continue
-      if (requireZh && zh) seenZh.add(zh)
-      pool.push({ ...entry, zh })
-      if (pool.length >= 12) break
+  const candidates: string[] = [
+    ...(requireZh ? (localByLevel.get(level) ?? []).map((e) => e.word) : []),
+    ...[...(levelWords.get(level) ?? [])],
+    ...(requireZh ? [...localEntries.keys()] : []),
+    ...dictStore.keys(),
+  ]
+
+  for (const w of shuffle([...new Set(candidates)])) {
+    if (w === word || pool.some((e) => e.word === w)) continue
+    const l = localEntries.get(w)
+    const d = dictStore.get(w)
+    const zh = getKnownZh(w)
+    if (requireZh) {
+      if (!zh || seenZh.has(zh)) continue
+      seenZh.add(zh)
+      pool.push(l ? hydrateLocal(l) : { ...d!, zh })
+    } else {
+      if (!d || d.definition.length >= 160) continue
+      pool.push({ ...d, zh })
     }
-    if (pool.length >= 3) break
+    if (pool.length >= 12) break
   }
 
   if (pool.length < 3) return null
