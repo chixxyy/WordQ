@@ -1,5 +1,5 @@
 import { computed, ref, shallowRef, watch } from 'vue'
-import { attachZh, buildClozeQuestion, buildQuestion, buildReviewQuestion } from '../api'
+import { attachZh, blankExample, buildClozeQuestion, buildQuestion, buildReviewQuestion } from '../api'
 import { LEVELS, type Level, type Question, type QuizMode, type Status } from '../types'
 
 export const STREAK_TO_LEVEL_UP = 5
@@ -16,6 +16,7 @@ const HITS_TO_CLEAR = 2
 interface WrongItem {
   word: string
   level: Level
+  mode?: QuizMode
   hits: number
   misses: number
   nextAt: number
@@ -100,14 +101,14 @@ export function useQuiz() {
     }
   }
 
-  function recordWrong(word: string, lv: Level) {
+  function recordWrong(word: string, lv: Level, wrongMode: QuizMode) {
     const now = Date.now()
     const idx = wrongBank.value.findIndex((i) => i.word === word)
     if (idx >= 0) {
       const item = wrongBank.value[idx]
-      wrongBank.value[idx] = { ...item, level: lv, hits: 0, misses: (item.misses ?? 0) + 1, nextAt: now + REVIEW_RETRY_MS }
+      wrongBank.value[idx] = { ...item, level: lv, mode: wrongMode, hits: 0, misses: (item.misses ?? 0) + 1, nextAt: now + REVIEW_RETRY_MS }
     } else {
-      wrongBank.value.push({ word, level: lv, hits: 0, misses: 1, nextAt: now + REVIEW_RETRY_MS })
+      wrongBank.value.push({ word, level: lv, mode: wrongMode, hits: 0, misses: 1, nextAt: now + REVIEW_RETRY_MS })
       if (wrongBank.value.length > WRONG_MAX) wrongBank.value.shift()
     }
     saveWrongBank()
@@ -141,7 +142,7 @@ export function useQuiz() {
     return null
   }
 
-  /** 手動立刻複習錯題本（略過冷卻時間） */
+  /** 手動立刻複習錯題本（略過冷卻時間並切回該題作答模式） */
   function reviewNow() {
     if (wrongBank.value.length === 0) return
     const sorted = [...wrongBank.value].sort((a, b) => {
@@ -151,13 +152,28 @@ export function useQuiz() {
       return a.nextAt - b.nextAt
     })
     for (const item of sorted) {
-      const q = buildReviewQuestion(item.word, item.level, showZh.value)
-      if (!q) continue
-      question.value = q
-      selected.value = null
-      status.value = 'answering'
-      errorMsg.value = ''
-      return
+      const preferred: QuizMode = item.mode ?? mode.value
+      const tryModes: QuizMode[] =
+        preferred === 'zh' ? ['zh', 'en'] : preferred === 'en' ? ['en', 'zh'] : ['cloze', 'zh', 'en']
+      for (const m of tryModes) {
+        const q = buildReviewQuestion(item.word, item.level, m === 'zh')
+        if (!q) continue
+        if (m === 'cloze' && (!q.target.example || blankExample(q.target.example, q.target.word) === q.target.example)) {
+          continue
+        }
+        if (mode.value !== m) {
+          mode.value = m
+          localStorage.setItem('quizMode', m)
+          localStorage.setItem('showZh', m === 'zh' ? '1' : '0')
+          buffer.clear()
+          prefetch()
+        }
+        question.value = q
+        selected.value = null
+        status.value = 'answering'
+        errorMsg.value = ''
+        return
+      }
     }
   }
 
@@ -257,7 +273,7 @@ export function useQuiz() {
     answeredCount.value++
 
     if (word !== q.target.word) {
-      recordWrong(q.target.word, q.level)
+      recordWrong(q.target.word, q.level, mode.value)
       streak.value = 0
       if (++wrongStreak.value >= WRONG_TO_LEVEL_DOWN) levelDown()
     } else {
