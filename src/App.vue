@@ -9,7 +9,10 @@ import { useTheme } from './composables/useTheme'
 import { LEVELS, type Level, type QuizMode } from './types'
 
 const quiz = useQuiz()
-const { level, streak, status, question, selected, mode, showZh, zhLoading, banner, errorMsg, wrongCount } = quiz
+const {
+  level, streak, status, question, selected, mode, showZh, zhLoading, banner, errorMsg, wrongCount,
+  answeredCount, learnedCount, sessionAccuracy,
+} = quiz
 const { speak, speaking } = useSpeech()
 const theme = useTheme()
 
@@ -343,6 +346,11 @@ onBeforeUnmount(() => {
       </template>
     </section>
 
-    <p class="hidden text-center text-xs text-slate-400 sm:block">快捷鍵：1–4 選答案 · Enter 下一題</p>
+    <footer class="flex flex-col items-center gap-1 text-center text-xs text-slate-400 dark:text-slate-500">
+      <p class="tabular-nums">
+        已答 {{ answeredCount }} 題 · 遇過 {{ learnedCount }} 字<template v-if="sessionAccuracy !== null"> · 本次正確率 {{ sessionAccuracy }}%</template>
+      </p>
+      <p class="hidden sm:block">快捷鍵：1–4 選答案 · Enter 下一題</p>
+    </footer>
   </main>
 </template>

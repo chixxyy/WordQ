@@ -92,6 +92,11 @@ export function useQuiz() {
   const wrongBank = ref<WrongItem[]>(loadWrongBank())
   const wrongCount = computed(() => wrongBank.value.length)
   const answeredCount = ref(saved.answeredCount)
+  const sessionTotal = ref(0)
+  const sessionCorrect = ref(0)
+  const sessionAccuracy = computed(() =>
+    sessionTotal.value === 0 ? null : Math.round((sessionCorrect.value / sessionTotal.value) * 100),
+  )
 
   const saveWrongBank = () => {
     try {
@@ -191,9 +196,11 @@ export function useQuiz() {
   const USED_KEY = 'usedTargets'
   const USED_MAX = 1500
   const used = new Set<string>(JSON.parse(localStorage.getItem(USED_KEY) ?? '[]'))
+  const learnedCount = ref(used.size)
   const saveUsed = (w: string) => {
     used.delete(w)
     used.add(w)
+    learnedCount.value = used.size
     try {
       localStorage.setItem(USED_KEY, JSON.stringify([...used].slice(-USED_MAX)))
     } catch {
@@ -271,12 +278,14 @@ export function useQuiz() {
     selected.value = word
     status.value = 'answered'
     answeredCount.value++
+    sessionTotal.value++
 
     if (word !== q.target.word) {
       recordWrong(q.target.word, q.level, mode.value)
       streak.value = 0
       if (++wrongStreak.value >= WRONG_TO_LEVEL_DOWN) levelDown()
     } else {
+      sessionCorrect.value++
       recordCorrectReview(q.target.word)
       wrongStreak.value = 0
       if (++streak.value >= STREAK_TO_LEVEL_UP) levelUp()
@@ -351,7 +360,10 @@ export function useQuiz() {
     streak.value = 0
     wrongStreak.value = 0
     answeredCount.value = 0
+    sessionTotal.value = 0
+    sessionCorrect.value = 0
     used.clear()
+    learnedCount.value = 0
     wrongBank.value = []
     buffer.clear()
     try {
@@ -366,6 +378,7 @@ export function useQuiz() {
 
   return {
     level, streak, status, question, selected, mode, showZh, zhLoading, banner, errorMsg, isCorrect, wrongCount,
+    answeredCount, learnedCount, sessionAccuracy,
     load, answer, next, setMode, setLevel, resetProgress, reviewNow,
   }
 }
