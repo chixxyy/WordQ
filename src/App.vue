@@ -107,7 +107,7 @@ onBeforeUnmount(() => {
 <template>
   <LevelUpBanner :banner="banner" />
 
-  <main class="mx-auto flex h-[100dvh] w-full max-w-xl flex-col justify-between gap-2.5 overflow-hidden px-3 pb-[calc(env(safe-area-inset-bottom,0px)+0.75rem)] pt-[calc(env(safe-area-inset-top,0px)+0.875rem)] sm:h-auto sm:min-h-[100dvh] sm:justify-start sm:gap-4 sm:overflow-visible sm:px-4 sm:py-10">
+  <main class="mx-auto flex h-[100dvh] w-full max-w-xl flex-col justify-between gap-2.5 overflow-hidden px-3 pb-[calc(env(safe-area-inset-bottom,0px)+0.75rem)] pt-[calc(env(safe-area-inset-top,0px)+1.75rem)] sm:h-auto sm:min-h-[100dvh] sm:justify-start sm:gap-4 sm:overflow-visible sm:px-4 sm:py-10">
     <div class="shrink-0 space-y-2.5 sm:space-y-4">
       <!-- Header -->
       <header class="flex items-center justify-between gap-1.5 sm:gap-2">
