@@ -110,12 +110,12 @@ onBeforeUnmount(() => {
   <main class="mx-auto flex h-[100dvh] w-full max-w-xl flex-col justify-between gap-2.5 overflow-hidden px-3 pb-[calc(env(safe-area-inset-bottom,0px)+0.75rem)] pt-[calc(env(safe-area-inset-top,0px)+0.875rem)] sm:h-auto sm:min-h-[100dvh] sm:justify-start sm:gap-4 sm:overflow-visible sm:px-4 sm:py-10">
     <div class="shrink-0 space-y-2.5 sm:space-y-4">
       <!-- Header -->
-      <header class="flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2">
-        <div ref="levelMenuRef" class="relative">
+      <header class="flex items-center justify-between gap-1.5 sm:gap-2">
+      <div class="flex min-w-0 items-center gap-1.5 sm:gap-2">
+        <div ref="levelMenuRef" class="relative shrink-0">
           <button
             type="button"
-            class="flex items-center gap-1 rounded-lg bg-indigo-600 px-3 py-1 text-sm font-extrabold tracking-wide text-white shadow transition hover:bg-indigo-500 active:scale-95"
+            class="flex items-center gap-1 whitespace-nowrap rounded-lg bg-indigo-600 px-2.5 py-1 text-xs font-extrabold tracking-wide text-white shadow transition hover:bg-indigo-500 active:scale-95 sm:px-3 sm:text-sm"
             aria-label="選擇難度或重置進度"
             @click="levelMenuOpen = !levelMenuOpen; confirmReset = false"
           >
@@ -160,14 +160,14 @@ onBeforeUnmount(() => {
         <button
           v-if="wrongCount > 0"
           type="button"
-          class="rounded-lg bg-amber-100 px-2.5 py-1 text-xs font-bold text-amber-700 transition hover:bg-amber-200 active:scale-95 dark:bg-amber-500/15 dark:text-amber-300 dark:hover:bg-amber-500/25"
+          class="shrink-0 whitespace-nowrap rounded-lg bg-amber-100 px-2 py-1 text-xs font-bold text-amber-700 transition hover:bg-amber-200 active:scale-95 dark:bg-amber-500/15 dark:text-amber-300 dark:hover:bg-amber-500/25 sm:px-2.5"
           title="立刻複習錯題"
           @click="quiz.reviewNow"
         >
           錯題 {{ wrongCount }}
         </button>
       </div>
-      <div class="flex items-center gap-1.5 sm:gap-2">
+      <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
         <div
           class="flex rounded-lg border border-slate-300 bg-slate-200/60 p-0.5 text-xs font-semibold dark:border-slate-700 dark:bg-slate-800/80"
         >
@@ -175,7 +175,7 @@ onBeforeUnmount(() => {
             v-for="m in MODES"
             :key="m.id"
             type="button"
-            class="rounded-md px-2 py-1 transition sm:px-2.5"
+            class="whitespace-nowrap rounded-md px-2 py-1 transition sm:px-2.5"
             :class="
               mode === m.id
                 ? 'bg-white text-indigo-600 shadow-sm dark:bg-slate-900 dark:text-indigo-300'
@@ -188,7 +188,7 @@ onBeforeUnmount(() => {
         </div>
         <button
           type="button"
-          class="rounded-lg border border-slate-300 px-2 py-1.5 text-sm transition hover:bg-white dark:border-slate-700 dark:hover:bg-slate-800 sm:px-2.5"
+          class="shrink-0 rounded-lg border border-slate-300 px-2 py-1 text-sm transition hover:bg-white dark:border-slate-700 dark:hover:bg-slate-800 sm:px-2.5 sm:py-1.5"
           :aria-label="'切換主題'"
           @click="theme.toggle"
         >
