@@ -5,13 +5,19 @@ defineProps<{ banner: { from: Level; to: Level | null; down?: boolean } | null }
 </script>
 
 <template>
-  <Transition
-    enter-active-class="transition duration-500 ease-out"
-    enter-from-class="-translate-y-full opacity-0"
-    leave-active-class="transition duration-500 ease-in"
-    leave-to-class="-translate-y-full opacity-0"
-  >
-    <div v-if="banner" class="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center p-4">
+  <Teleport to="body">
+    <Transition
+      enter-active-class="transition duration-500 ease-out"
+      enter-from-class="-translate-y-full opacity-0"
+      leave-active-class="transition duration-500 ease-in"
+      leave-to-class="-translate-y-full opacity-0"
+    >
+      <div
+        v-if="banner"
+        role="status"
+        aria-live="polite"
+        class="pointer-events-none fixed inset-x-0 top-0 z-[100] flex justify-center px-4 pb-4 pt-[calc(env(safe-area-inset-top,0px)+0.75rem)]"
+      >
       <div
         class="flex items-center gap-3 rounded-2xl px-6 py-4 text-white shadow-2xl"
         :class="
@@ -32,6 +38,7 @@ defineProps<{ banner: { from: Level; to: Level | null; down?: boolean } | null }
           <div class="text-xl font-extrabold">你已通關 C2！</div>
         </div>
       </div>
-    </div>
-  </Transition>
+      </div>
+    </Transition>
+  </Teleport>
 </template>
