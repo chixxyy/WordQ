@@ -107,9 +107,10 @@ onBeforeUnmount(() => {
 <template>
   <LevelUpBanner :banner="banner" />
 
-  <main class="mx-auto flex min-h-[100dvh] max-w-xl flex-col gap-3 px-3 pb-[calc(env(safe-area-inset-bottom,0px)+1rem)] pt-[calc(env(safe-area-inset-top,0px)+1rem)] sm:gap-4 sm:px-4 sm:py-10">
-    <!-- Header -->
-    <header class="flex items-center justify-between">
+  <main class="mx-auto flex h-[100dvh] w-full max-w-xl flex-col justify-between gap-2.5 overflow-hidden px-3 pb-[calc(env(safe-area-inset-bottom,0px)+0.75rem)] pt-[calc(env(safe-area-inset-top,0px)+0.875rem)] sm:h-auto sm:min-h-[100dvh] sm:justify-start sm:gap-4 sm:overflow-visible sm:px-4 sm:py-10">
+    <div class="shrink-0 space-y-2.5 sm:space-y-4">
+      <!-- Header -->
+      <header class="flex items-center justify-between gap-2">
       <div class="flex items-center gap-2">
         <div ref="levelMenuRef" class="relative">
           <button
@@ -209,10 +210,11 @@ onBeforeUnmount(() => {
         />
       </div>
     </section>
+    </div>
 
     <!-- Card -->
     <section
-      class="my-auto rounded-2xl border border-slate-200 bg-white p-4 shadow-xl shadow-slate-200/60 dark:border-slate-800 dark:bg-slate-900 dark:shadow-none sm:my-0 sm:rounded-3xl sm:p-8"
+      class="my-auto min-h-0 max-h-full overflow-y-auto rounded-2xl border border-slate-200 bg-white p-4 shadow-xl shadow-slate-200/60 dark:border-slate-800 dark:bg-slate-900 dark:shadow-none sm:my-0 sm:max-h-none sm:overflow-visible sm:rounded-3xl sm:p-8"
     >
       <!-- Loading -->
       <div v-if="status === 'loading'" class="space-y-4" aria-busy="true">
@@ -346,7 +348,7 @@ onBeforeUnmount(() => {
       </template>
     </section>
 
-    <footer class="flex flex-col items-center gap-1 text-center text-xs text-slate-400 dark:text-slate-500">
+    <footer class="flex shrink-0 flex-col items-center gap-1 text-center text-xs text-slate-400 dark:text-slate-500">
       <p class="tabular-nums">
         已答 {{ answeredCount }} 題 · 遇過 {{ learnedCount }} 字<template v-if="sessionAccuracy !== null"> · 本次正確率 {{ sessionAccuracy }}%</template>
       </p>
