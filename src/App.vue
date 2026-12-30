@@ -17,6 +17,28 @@ const levelMenuOpen = ref(false)
 const confirmReset = ref(false)
 const levelMenuRef = ref<HTMLElement | null>(null)
 
+const AUTO_NEXT_MS = 280
+const mobileQuery = typeof window !== 'undefined' ? window.matchMedia('(max-width: 639px)') : null
+const isMobile = ref(mobileQuery?.matches ?? false)
+let autoNextTimer: ReturnType<typeof setTimeout> | undefined
+
+function onMobileChange(e: MediaQueryListEvent) {
+  isMobile.value = e.matches
+}
+
+function onPick(word: string) {
+  const answeredQ = question.value
+  quiz.answer(word)
+  if (isMobile.value && quiz.isCorrect.value) {
+    clearTimeout(autoNextTimer)
+    autoNextTimer = setTimeout(() => {
+      if (question.value === answeredQ && status.value === 'answered') {
+        quiz.next()
+      }
+    }, AUTO_NEXT_MS)
+  }
+}
+
 function closeLevelMenu() {
   levelMenuOpen.value = false
   confirmReset.value = false
@@ -68,11 +90,14 @@ function onKey(e: KeyboardEvent) {
 onMounted(() => {
   window.addEventListener('keydown', onKey)
   window.addEventListener('click', onDocClick)
+  mobileQuery?.addEventListener('change', onMobileChange)
   void quiz.load()
 })
 onBeforeUnmount(() => {
+  clearTimeout(autoNextTimer)
   window.removeEventListener('keydown', onKey)
   window.removeEventListener('click', onDocClick)
+  mobileQuery?.removeEventListener('change', onMobileChange)
 })
 </script>
 
@@ -277,12 +302,12 @@ onBeforeUnmount(() => {
             :answered="status === 'answered'"
             :is-target="c.word === question.target.word"
             :is-selected="c.word === selected"
-            @pick="quiz.answer(c.word)"
+            @pick="onPick(c.word)"
           />
         </div>
 
         <!-- Feedback -->
-        <div v-if="status === 'answered'" class="mt-4 space-y-3 sm:mt-5">
+        <div v-if="status === 'answered' && !(isMobile && quiz.isCorrect.value)" class="mt-4 space-y-3 sm:mt-5">
           <div
             class="rounded-xl p-4 text-sm"
             :class="
