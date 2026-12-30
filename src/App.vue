@@ -107,10 +107,12 @@ onBeforeUnmount(() => {
 <template>
   <LevelUpBanner :banner="banner" />
 
-  <main class="mx-auto flex h-[100dvh] w-full max-w-xl flex-col justify-between gap-2.5 overflow-hidden px-3 pb-[calc(env(safe-area-inset-bottom,0px)+0.75rem)] pt-[calc(env(safe-area-inset-top,0px)+1.75rem)] sm:h-auto sm:min-h-[100dvh] sm:justify-start sm:gap-4 sm:overflow-visible sm:px-4 sm:py-10">
-    <div class="shrink-0 space-y-2.5 sm:space-y-4">
-      <!-- Header -->
-      <header class="flex items-center justify-between gap-1.5 sm:gap-2">
+  <div class="flex h-[100dvh] w-full flex-col overflow-hidden sm:h-auto sm:min-h-[100dvh] sm:overflow-visible">
+    <!-- Header -->
+    <header
+      class="relative z-30 shrink-0 border-b border-slate-200/80 bg-white/85 px-3 pb-2.5 pt-[calc(env(safe-area-inset-top,0px)+0.5rem)] backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-900/85 sm:border-b-0 sm:bg-transparent sm:px-4 sm:pb-0 sm:pt-10 sm:backdrop-blur-none dark:sm:bg-transparent"
+    >
+      <div class="mx-auto flex max-w-xl items-center justify-between gap-1.5 sm:gap-2">
       <div class="flex min-w-0 items-center gap-1.5 sm:gap-2">
         <div ref="levelMenuRef" class="relative shrink-0">
           <button
@@ -195,22 +197,25 @@ onBeforeUnmount(() => {
           {{ theme.dark.value ? '☀️' : '🌙' }}
         </button>
       </div>
+      </div>
     </header>
 
-    <!-- Streak -->
-    <section>
-      <div class="mb-1.5 flex justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
-        <span>連勝進度</span>
-        <span>連對 {{ streak }} / {{ STREAK_TO_LEVEL_UP }}</span>
-      </div>
-      <div class="h-2.5 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
-        <div
-          class="h-full rounded-full bg-gradient-to-r from-indigo-500 to-fuchsia-500 transition-all duration-500"
-          :style="{ width: `${(streak / STREAK_TO_LEVEL_UP) * 100}%` }"
-        />
-      </div>
-    </section>
-    </div>
+    <main
+      class="mx-auto flex min-h-0 w-full max-w-xl flex-1 flex-col justify-between gap-2.5 overflow-hidden px-3 pb-[calc(env(safe-area-inset-bottom,0px)+0.75rem)] pt-3 sm:flex-initial sm:justify-start sm:gap-4 sm:overflow-visible sm:px-4 sm:pb-10 sm:pt-4"
+    >
+      <!-- Streak -->
+      <section class="shrink-0">
+        <div class="mb-1.5 flex justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+          <span>連勝進度</span>
+          <span>連對 {{ streak }} / {{ STREAK_TO_LEVEL_UP }}</span>
+        </div>
+        <div class="h-2.5 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+          <div
+            class="h-full rounded-full bg-gradient-to-r from-indigo-500 to-fuchsia-500 transition-all duration-500"
+            :style="{ width: `${(streak / STREAK_TO_LEVEL_UP) * 100}%` }"
+          />
+        </div>
+      </section>
 
     <!-- Card -->
     <section
@@ -354,5 +359,6 @@ onBeforeUnmount(() => {
       </p>
       <p class="hidden sm:block">快捷鍵：1–4 選答案 · Enter 下一題</p>
     </footer>
-  </main>
+    </main>
+  </div>
 </template>
