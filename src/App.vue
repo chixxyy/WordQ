@@ -104,7 +104,7 @@ onBeforeUnmount(() => {
 <template>
   <LevelUpBanner :banner="banner" />
 
-  <main class="mx-auto flex min-h-[100dvh] max-w-xl flex-col gap-3 px-3 pb-[max(1rem,env(safe-area-inset-bottom))] pt-[max(0.75rem,env(safe-area-inset-top))] sm:gap-4 sm:px-4 sm:py-10">
+  <main class="mx-auto flex min-h-[100dvh] max-w-xl flex-col gap-3 px-3 pb-[calc(env(safe-area-inset-bottom,0px)+1rem)] pt-[calc(env(safe-area-inset-top,0px)+1rem)] sm:gap-4 sm:px-4 sm:py-10">
     <!-- Header -->
     <header class="flex items-center justify-between">
       <div class="flex items-center gap-2">
@@ -209,7 +209,7 @@ onBeforeUnmount(() => {
 
     <!-- Card -->
     <section
-      class="rounded-2xl border border-slate-200 bg-white p-4 shadow-xl shadow-slate-200/60 dark:border-slate-800 dark:bg-slate-900 dark:shadow-none sm:rounded-3xl sm:p-8"
+      class="my-auto rounded-2xl border border-slate-200 bg-white p-4 shadow-xl shadow-slate-200/60 dark:border-slate-800 dark:bg-slate-900 dark:shadow-none sm:my-0 sm:rounded-3xl sm:p-8"
     >
       <!-- Loading -->
       <div v-if="status === 'loading'" class="space-y-4" aria-busy="true">
