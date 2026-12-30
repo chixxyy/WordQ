@@ -293,7 +293,7 @@ onBeforeUnmount(() => {
         <div class="space-y-2 sm:space-y-2.5">
           <OptionButton
             v-for="(c, i) in question.choices"
-            :key="c.word"
+            :key="`${question.target.word}-${c.word}`"
             :index="i"
             :text="optionText(c)"
             :word="c.word"

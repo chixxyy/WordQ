@@ -11,7 +11,12 @@ const props = defineProps<{
   isTarget: boolean
   isSelected: boolean
 }>()
-defineEmits<{ pick: [] }>()
+const emit = defineEmits<{ pick: [] }>()
+
+function onClick(e: MouseEvent) {
+  ;(e.currentTarget as HTMLButtonElement | null)?.blur()
+  emit('pick')
+}
 
 const state = computed(() => {
   if (!props.answered) return 'idle'
@@ -32,9 +37,9 @@ const styles = {
   <button
     type="button"
     :disabled="answered"
-    class="flex w-full items-start gap-3 rounded-xl border-2 p-3.5 text-left text-[15px] leading-snug transition disabled:cursor-default sm:p-4"
+    class="flex w-full items-start gap-3 rounded-xl border-2 p-3.5 text-left text-[15px] leading-snug transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 disabled:cursor-default sm:p-4"
     :class="styles[state]"
-    @click="$emit('pick')"
+    @click="onClick"
   >
     <span
       class="mt-px flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-slate-100 text-xs font-bold text-slate-500 dark:bg-slate-700 dark:text-slate-300"
