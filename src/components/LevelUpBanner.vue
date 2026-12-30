@@ -16,7 +16,7 @@ defineProps<{ banner: { from: Level; to: Level | null; down?: boolean } | null }
         v-if="banner"
         role="status"
         aria-live="polite"
-        class="pointer-events-none fixed inset-x-0 top-0 z-[100] flex justify-center px-4 pb-4 pt-[calc(env(safe-area-inset-top,0px)+0.75rem)]"
+        class="pointer-events-none fixed inset-x-0 top-0 z-[100] flex justify-center p-4"
       >
       <div
         class="flex items-center gap-3 rounded-2xl px-6 py-4 text-white shadow-2xl"

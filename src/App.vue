@@ -107,10 +107,10 @@ onBeforeUnmount(() => {
 <template>
   <LevelUpBanner :banner="banner" />
 
-  <div class="flex min-h-[100dvh] w-full flex-col [@media(display-mode:standalone)]:h-[100dvh] [@media(display-mode:standalone)]:overflow-hidden sm:h-auto sm:overflow-visible">
+  <div class="flex min-h-[100dvh] w-full flex-col sm:h-auto sm:overflow-visible">
     <!-- Header -->
     <header
-      class="relative z-30 shrink-0 border-b border-slate-200/80 bg-white/85 px-3 pb-2.5 pt-[max(0.625rem,calc(env(safe-area-inset-top,0px)+0.375rem))] backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-900/85 sm:border-b-0 sm:bg-transparent sm:px-4 sm:pb-0 sm:pt-10 sm:backdrop-blur-none dark:sm:bg-transparent"
+      class="relative z-30 shrink-0 border-b border-slate-200/80 bg-white/85 px-3 py-2.5 backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-900/85 sm:border-b-0 sm:bg-transparent sm:px-4 sm:pb-0 sm:pt-10 sm:backdrop-blur-none dark:sm:bg-transparent"
     >
       <div class="mx-auto flex max-w-xl items-center justify-between gap-1.5 sm:gap-2">
       <div class="flex min-w-0 items-center gap-1.5 sm:gap-2">
@@ -201,7 +201,7 @@ onBeforeUnmount(() => {
     </header>
 
     <main
-      class="mx-auto flex w-full max-w-xl flex-1 flex-col justify-between gap-3 px-3 pb-[calc(env(safe-area-inset-bottom,0px)+0.75rem)] pt-3 [@media(display-mode:standalone)]:min-h-0 [@media(display-mode:standalone)]:overflow-hidden sm:flex-initial sm:justify-start sm:gap-4 sm:overflow-visible sm:px-4 sm:pb-10 sm:pt-4"
+      class="mx-auto flex w-full max-w-xl flex-1 flex-col justify-between gap-3 px-3 pb-4 pt-3 sm:flex-initial sm:justify-start sm:gap-4 sm:overflow-visible sm:px-4 sm:pb-10 sm:pt-4"
     >
       <!-- Streak -->
       <section class="shrink-0">
@@ -219,7 +219,7 @@ onBeforeUnmount(() => {
 
     <!-- Card -->
     <section
-      class="my-auto rounded-2xl border border-slate-200 bg-white p-4 shadow-xl shadow-slate-200/60 dark:border-slate-800 dark:bg-slate-900 dark:shadow-none [@media(display-mode:standalone)]:min-h-0 [@media(display-mode:standalone)]:max-h-full [@media(display-mode:standalone)]:overflow-y-auto sm:my-0 sm:max-h-none sm:overflow-visible sm:rounded-3xl sm:p-8"
+      class="my-auto rounded-2xl border border-slate-200 bg-white p-4 shadow-xl shadow-slate-200/60 dark:border-slate-800 dark:bg-slate-900 dark:shadow-none sm:my-0 sm:max-h-none sm:overflow-visible sm:rounded-3xl sm:p-8"
     >
       <!-- Loading -->
       <div v-if="status === 'loading'" class="space-y-4" aria-busy="true">
